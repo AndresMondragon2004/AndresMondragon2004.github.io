@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#0c1926"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#22d3ee" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <circle cx="680" cy="90" r="140" fill="#22d3ee" fill-opacity="0.08"/>
+  <rect x="44" y="40" width="712" height="420" rx="18" fill="#111318" stroke="#27272a" stroke-width="1.5"/>
+  <rect x="44" y="40" width="712" height="42" rx="18" fill="#18181b"/>
+  <circle cx="72" cy="61" r="6" fill="#ef4444" opacity="0.8"/>
+  <circle cx="92" cy="61" r="6" fill="#f59e0b" opacity="0.8"/>
+  <circle cx="112" cy="61" r="6" fill="#10b981" opacity="0.8"/>
+  <text x="140" y="66" fill="#a1a1aa" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="600">SIGRES-UMB • University Internship Lifecycle PWA</text>
+  <rect x="74" y="106" width="160" height="28" rx="14" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee" stroke-opacity="0.35"/>
+  <text x="154" y="124" fill="#22d3ee" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle">ACADEMIC RESIDENCY</text>
+  <text x="74" y="170" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="34" font-weight="800">SIGRES-UMB</text>
+  <text x="74" y="198" fill="#a1a1aa" font-family="Segoe UI, Inter, sans-serif" font-size="15">Multi-Role PWA • React + TS + FastAPI + Supabase (RLS)</text>
+  <!-- Architecture cards -->
+  <rect x="74" y="228" width="204" height="92" rx="12" fill="#18181b" stroke="#27272a"/>
+  <text x="92" y="256" fill="#22d3ee" font-family="Segoe UI, Inter, sans-serif" font-size="22" font-weight="800">5 Roles</text>
+  <text x="92" y="278" fill="#d4d4d8" font-family="Segoe UI, Inter, sans-serif" font-size="12">9 Spec Documents</text>
+  <text x="92" y="298" fill="#71717a" font-family="Segoe UI, Inter, sans-serif" font-size="11">Row Level Security (RLS)</text>
+
+  <rect x="298" y="228" width="204" height="92" rx="12" fill="#18181b" stroke="#27272a"/>
+  <text x="316" y="256" fill="#38bdf8" font-family="Segoe UI, Inter, sans-serif" font-size="22" font-weight="800">ES256 + Ed25519</text>
+  <text x="316" y="278" fill="#d4d4d8" font-family="Segoe UI, Inter, sans-serif" font-size="12">JWT / JWKS Key Rotation</text>
+  <text x="316" y="298" fill="#71717a" font-family="Segoe UI, Inter, sans-serif" font-size="11">SHA-256 QR Doc Verification</text>
+
+  <rect x="522" y="228" width="204" height="92" rx="12" fill="#18181b" stroke="#27272a"/>
+  <text x="540" y="256" fill="#34d399" font-family="Segoe UI, Inter, sans-serif" font-size="22" font-weight="800">10 Tables</text>
+  <text x="540" y="278" fill="#d4d4d8" font-family="Segoe UI, Inter, sans-serif" font-size="12">SQLAlchemy + Alembic</text>
+  <text x="540" y="298" fill="#71717a" font-family="Segoe UI, Inter, sans-serif" font-size="11">Pytest + API/UI Test Suites</text>
+
+  <!-- Tech pills -->
+  <rect x="74" y="348" width="96" height="32" rx="8" fill="#18181b" stroke="#22d3ee" stroke-opacity="0.35"/>
+  <text x="122" y="369" fill="#e4e4e7" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle">FastAPI</text>
+  <rect x="182" y="348" width="110" height="32" rx="8" fill="#18181b" stroke="#22d3ee" stroke-opacity="0.35"/>
+  <text x="237" y="369" fill="#e4e4e7" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle">React + TS</text>
+  <rect x="304" y="348" width="116" height="32" rx="8" fill="#18181b" stroke="#22d3ee" stroke-opacity="0.35"/>
+  <text x="362" y="369" fill="#e4e4e7" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle">PostgreSQL</text>
+  <rect x="432" y="348" width="106" height="32" rx="8" fill="#18181b" stroke="#22d3ee" stroke-opacity="0.35"/>
+  <text x="485" y="369" fill="#e4e4e7" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Supabase</text>
+  <rect x="550" y="348" width="90" height="32" rx="8" fill="#18181b" stroke="#22d3ee" stroke-opacity="0.35"/>
+  <text x="595" y="369" fill="#e4e4e7" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Pytest</text>
+  <rect x="74" y="408" width="652" height="5" rx="3" fill="url(#accent)"/>
+</svg>

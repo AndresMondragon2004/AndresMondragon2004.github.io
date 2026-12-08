@@ -24,26 +24,54 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
 ---
 
 <BaseLayout
-	title="Jesús Andrés - Desarrollador Web"
-	description="Estudiante de Ingeniería en Sistemas apasionado por el desarrollo web y la tecnología"
+  title="Jesús Andrés — Full-Stack, Applied AI & QA"
+  description="Jesús Andrés Mondragón Tenorio — Computer Systems Engineering Senior (94/100 GPA) | Full-Stack, Applied AI, QA & Linux (Mexico, Remote)"
 >
-	<Hero />
+  <Hero />
 
   <!-- Franja de Estadísticas (El Puente) -->
   <section class="py-10 border-y border-subtle app-surface-muted backdrop-blur-md relative z-20">
     <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x border-subtle">
-        <div class="py-4 md:py-0 scroll-animate">
-          <div class="text-4xl md:text-5xl font-extrabold app-text mb-2">4+</div>
-          <div class="app-muted font-medium tracking-wide uppercase text-xs sm:text-sm">Proyectos Publicados</div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
+        <div class="py-3 scroll-animate">
+          <div class="text-3xl md:text-4xl font-extrabold app-text mb-1.5">10+</div>
+          <div
+            class="app-muted font-medium tracking-wide uppercase text-xs"
+            data-es="Proyectos Técnicos"
+            data-en="Technical Projects"
+          >
+            Proyectos Técnicos
+          </div>
         </div>
-        <div class="py-4 md:py-0 scroll-animate scroll-delay-1">
-          <div class="text-4xl md:text-5xl font-extrabold app-text mb-2">2</div>
-          <div class="app-muted font-medium tracking-wide uppercase text-xs sm:text-sm">Hackathons Interledger</div>
+        <div class="py-3 scroll-animate scroll-delay-1">
+          <div class="text-3xl md:text-4xl font-extrabold text-cyan-400 mb-1.5">94/100</div>
+          <div
+            class="app-muted font-medium tracking-wide uppercase text-xs"
+            data-es="Promedio Ingeniería"
+            data-en="CS Engineering GPA"
+          >
+            Promedio Ingeniería
+          </div>
         </div>
-        <div class="py-4 md:py-0 scroll-animate scroll-delay-2">
-          <div class="text-4xl md:text-5xl font-extrabold text-cyan-500 dark:text-cyan-400 mb-2">React</div>
-          <div class="app-muted font-medium tracking-wide uppercase text-xs sm:text-sm">Astro, Node y UI</div>
+        <div class="py-3 scroll-animate scroll-delay-2">
+          <div class="text-3xl md:text-4xl font-extrabold app-text mb-1.5">UCM</div>
+          <div
+            class="app-muted font-medium tracking-wide uppercase text-xs"
+            data-es="Estancia Madrid & Delfín"
+            data-en="Madrid Exchange & Delfín"
+          >
+            Estancia Madrid &amp; Delfín
+          </div>
+        </div>
+        <div class="py-3 scroll-animate scroll-delay-3">
+          <div class="text-3xl md:text-4xl font-extrabold text-cyan-400 mb-1.5">ES / EN</div>
+          <div
+            class="app-muted font-medium tracking-wide uppercase text-xs"
+            data-es="ES-MX Nativo • EN B2"
+            data-en="Native ES-MX • EN B2"
+          >
+            ES-MX Nativo • EN B2
+          </div>
         </div>
       </div>
     </div>
@@ -55,24 +83,29 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
       <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6 scroll-animate">
         <div class="max-w-2xl">
           <h2 class="text-3xl md:text-4xl font-bold mb-4">
-            Casos de estudio <span class="text-cyan-700 dark:text-cyan-300">destacados</span>
+            <span data-es="Casos de estudio" data-en="Featured">Casos de estudio</span>
+            <span class="text-cyan-400" data-es=" destacados" data-en=" Case Studies"> destacados</span>
           </h2>
-          <p class="app-muted text-lg">
-            Proyectos con contexto, decisiones técnicas y resultados visibles.
+          <p
+            class="app-muted text-lg"
+            data-es="Proyectos con contexto real, arquitectura documentada y resultados verificables."
+            data-en="Projects with real context, documented architecture, and verifiable outcomes."
+          >
+            Proyectos con contexto real, arquitectura documentada y resultados verificables.
           </p>
         </div>
         <a 
           href={normalizedBase + "projects/"}
-          class="inline-flex items-center gap-2 text-cyan-700 dark:text-cyan-300 font-semibold hover:underline group"
+          class="inline-flex items-center gap-2 text-cyan-400 font-semibold hover:underline group"
         >
-          Ver todos los proyectos
+          <span data-es="Ver todos los proyectos" data-en="View all projects">Ver todos los proyectos</span>
           <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
           </svg>
         </a>
       </div>
       
-      <Projects limit={2} showTitle={false} />
+      <Projects limit={3} showTitle={false} showFilters={false} />
     </div>
   </section>
 
@@ -80,12 +113,17 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
   <section class="py-20">
     <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
       <div class="text-center mb-16 scroll-animate">
-          <h2 class="text-3xl md:text-4xl font-bold mb-4 app-text">
-          Stack <span class="text-cyan-400">con evidencia</span>
-          </h2>
-          <p class="app-muted text-lg max-w-2xl mx-auto">
-          Tecnologías que uso en proyectos reales, prototipos y experiencias interactivas.
-          </p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 app-text">
+          <span data-es="Stack" data-en="Evidence-Backed">Stack</span>
+          <span class="text-cyan-400" data-es=" con evidencia" data-en=" Tech Stack"> con evidencia</span>
+        </h2>
+        <p
+          class="app-muted text-lg max-w-2xl mx-auto"
+          data-es="Tecnologías aplicadas en sistemas institucionales, visión por computadora, QA y entornos Linux."
+          data-en="Technologies applied across institutional systems, computer vision, QA, and Linux environments."
+        >
+          Tecnologías aplicadas en sistemas institucionales, visión por computadora, QA y entornos Linux.
+        </p>
       </div>
       
       <Skills showTitle={false} />
@@ -94,6 +132,8 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
         <a 
           href={normalizedBase + "skills/"}
           class="inline-flex items-center gap-2 px-8 py-3 brand-button font-bold rounded-xl hover:-translate-y-0.5 transition-all duration-300"
+          data-es="Explorar todas mis habilidades"
+          data-en="Explore all skills"
         >
           Explorar todas mis habilidades
         </a>
@@ -107,17 +147,22 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
       <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6 scroll-animate">
         <div class="max-w-2xl">
           <h2 class="text-3xl md:text-4xl font-bold mb-4 app-text">
-            Últimas entradas del <span class="text-cyan-400">Blog</span>
+            <span data-es="Últimas entradas del" data-en="Latest from the">Últimas entradas del</span>
+            <span class="text-cyan-400"> Blog</span>
           </h2>
-          <p class="app-muted text-lg">
-            Compartiendo mi camino, aprendizajes y reflexiones tecnológicas.
+          <p
+            class="app-muted text-lg"
+            data-es="Compartiendo mi camino, hackathons, investigación y aprendizajes."
+            data-en="Sharing my journey, hackathons, research, and technical lessons."
+          >
+            Compartiendo mi camino, hackathons, investigación y aprendizajes.
           </p>
         </div>
         <a 
           href={normalizedBase + "blog/"}
           class="inline-flex items-center gap-2 brand-text font-semibold hover:underline group"
         >
-          Ir al blog completo
+          <span data-es="Ir al blog completo" data-en="Go to full blog">Ir al blog completo</span>
           <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
           </svg>
@@ -139,5 +184,4 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
       </div>
     </div>
   </section>
-
 </BaseLayout>

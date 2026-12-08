@@ -7,31 +7,39 @@ import musica from "../images/musica.jpeg";
 import leer from "../images/leer.jpeg";
 
 const hobbies = [
-  { title: "Gaming", image: juegos },
-  { title: "Desarrollo", image: programacion },
-  { title: "Música", image: musica },
-  { title: "Lectura", image: leer },
+  { titleEs: "Gaming", titleEn: "Gaming", image: juegos },
+  { titleEs: "Desarrollo", titleEn: "Coding", image: programacion },
+  { titleEs: "Música", titleEn: "Music", image: musica },
+  { titleEs: "Lectura", titleEn: "Reading", image: leer },
 ];
 ---
 
 <section class="py-16 md:py-24 max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
   <div class="mb-12 scroll-animate">
     <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
-      Código, diseño y <span class="text-cyan-400">criterio.</span>
+      <span data-es="Código, criterio e" data-en="Code, rigor &">Código, criterio e</span>
+      <span class="text-cyan-400" data-es=" ingeniería." data-en=" engineering."> ingeniería.</span>
     </h1>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
-    
     <!-- BIO (Large) -->
-    <div class="lg:col-span-8 rounded-3xl border border-zinc-800/60 bg-zinc-950 p-8 md:p-10 flex flex-col justify-center scroll-animate relative overflow-hidden group">
+    <div class="lg:col-span-8 motion-card rounded-3xl border border-zinc-800/60 bg-zinc-950 p-8 md:p-10 flex flex-col justify-center scroll-animate relative overflow-hidden group">
       <div class="relative z-10">
-        <h2 class="text-2xl font-bold text-white mb-6">La historia corta</h2>
-        <p class="text-zinc-400 leading-relaxed text-lg md:text-xl mb-6">
-          Soy Jesús Andrés Mondragón Tenorio, estudiante de Ingeniería en Sistemas Computacionales. Me especializo en construir productos digitales completos, desde el diseño visual hasta el despliegue técnico.
+        <h2 class="text-2xl font-bold text-white mb-5" data-es="La historia corta" data-en="The Short Story">La historia corta</h2>
+        <p
+          class="text-zinc-300 leading-relaxed text-base md:text-lg mb-5"
+          data-es="Soy Jesús Andrés Mondragón Tenorio, estudiante de 9° semestre de Ingeniería en Sistemas Computacionales en la UMB (promedio 94/100). Me enfoco en arquitectura full-stack, sistemas de IA aplicada, análisis de requerimientos y aseguramiento de calidad técnico."
+          data-en="I'm Jesús Andrés Mondragón Tenorio, a senior Computer Systems Engineering student at UMB (94/100 GPA). I focus on full-stack architecture, applied AI systems, requirements engineering, and technical quality assurance."
+        >
+          Soy Jesús Andrés Mondragón Tenorio, estudiante de 9° semestre de Ingeniería en Sistemas Computacionales en la UMB (promedio 94/100). Me enfoco en arquitectura full-stack, sistemas de IA aplicada, análisis de requerimientos y aseguramiento de calidad técnico.
         </p>
-        <p class="text-zinc-400 leading-relaxed text-lg md:text-xl">
-          Mi filosofía es simple: no me conformo con escribir código que funcione, busco que cada línea sume a una experiencia robusta, rápida y que no se sienta improvisada.
+        <p
+          class="text-zinc-400 leading-relaxed text-base md:text-lg"
+          data-es="En 2026 fui becario internacional en la Universidad Complutense de Madrid (Ciberseguridad y Ciencia de Datos e IA) e investigador en el XXXI Programa Delfín en visión por computadora. Hablo español de México nativo e inglés B2."
+          data-en="In 2026 I completed an international scholarship exchange at Universidad Complutense de Madrid (Cybersecurity & Data Science/AI) and a computer vision research internship in the 31st Programa Delfín. I speak native Mexican Spanish and B2 English."
+        >
+          En 2026 fui becario internacional en la Universidad Complutense de Madrid (Ciberseguridad y Ciencia de Datos e IA) e investigador en el XXXI Programa Delfín en visión por computadora. Hablo español de México nativo e inglés B2.
         </p>
       </div>
       <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl group-hover:bg-cyan-500/20 transition-all duration-700"></div>
@@ -39,36 +47,36 @@ const hobbies = [
 
     <!-- FOTO & LOCATION -->
     <div class="lg:col-span-4 rounded-3xl border border-zinc-800/60 bg-zinc-950 overflow-hidden scroll-animate scroll-delay-1 relative group min-h-[320px]">
-      <Image src={foto1} alt="Jesús Andrés" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
-      <div class="absolute bottom-8 left-8 right-8">
+      <Image src={foto1} alt="Jesús Andrés Mondragón Tenorio" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+      <div class="absolute bottom-7 left-7 right-7">
         <p class="text-white font-bold text-2xl">Jesús Andrés</p>
         <div class="flex items-center gap-3 mt-2">
           <div class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.8)] animate-pulse"></div>
-          <p class="text-zinc-300 font-medium text-sm tracking-wide">Estado de México</p>
+          <p class="text-zinc-300 font-medium text-sm tracking-wide" data-es="México • Disponible Remoto" data-en="Mexico • Available Remote">México • Disponible Remoto</p>
         </div>
       </div>
     </div>
 
-    <!-- ENFOQUE TÉCNICO (Horizontal Strip) -->
-    <div class="lg:col-span-12 rounded-3xl border border-zinc-800/60 bg-zinc-950 p-6 md:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 md:gap-8 scroll-animate scroll-delay-2">
+    <!-- ENFOQUE TÉCNICO -->
+    <div class="lg:col-span-12 motion-card rounded-3xl border border-zinc-800/60 bg-zinc-950 p-6 md:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 md:gap-8 scroll-animate scroll-delay-2">
       <div class="w-full lg:w-1/3 text-center lg:text-left">
-        <h3 class="text-white font-bold text-xl">Mi enfoque</h3>
-        <p class="text-zinc-500 mt-2 text-sm">Áreas en las que aporto mayor valor.</p>
+        <h3 class="text-white font-bold text-xl" data-es="Mi enfoque" data-en="Core Focus">Mi enfoque</h3>
+        <p class="text-zinc-500 mt-2 text-sm" data-es="Áreas en las que aporto mayor valor." data-en="Areas where I deliver the highest impact.">Áreas en las que aporto mayor valor.</p>
       </div>
       <div class="w-full lg:w-2/3 grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="flex items-center justify-center text-center px-2 py-3 rounded-xl border border-zinc-800/80 bg-zinc-900/50 text-zinc-300 text-sm font-medium hover:border-cyan-500/50 hover:text-cyan-300 transition-colors">Frontend Arq.</div>
-        <div class="flex items-center justify-center text-center px-2 py-3 rounded-xl border border-zinc-800/80 bg-zinc-900/50 text-zinc-300 text-sm font-medium hover:border-cyan-500/50 hover:text-cyan-300 transition-colors">Mobile Dev</div>
-        <div class="flex items-center justify-center text-center px-2 py-3 rounded-xl border border-zinc-800/80 bg-zinc-900/50 text-zinc-300 text-sm font-medium hover:border-cyan-500/50 hover:text-cyan-300 transition-colors">API / Backend</div>
-        <div class="flex items-center justify-center text-center px-2 py-3 rounded-xl border border-zinc-800/80 bg-zinc-900/50 text-zinc-300 text-sm font-medium hover:border-cyan-500/50 hover:text-cyan-300 transition-colors">UI / UX</div>
+        <div class="flex items-center justify-center text-center px-3 py-3 rounded-xl border border-zinc-800/80 bg-zinc-900/50 text-zinc-200 text-sm font-semibold hover:border-cyan-500/50 hover:text-cyan-300 transition-colors">Full-Stack Web</div>
+        <div class="flex items-center justify-center text-center px-3 py-3 rounded-xl border border-zinc-800/80 bg-zinc-900/50 text-zinc-200 text-sm font-semibold hover:border-cyan-500/50 hover:text-cyan-300 transition-colors">AI Evaluation &amp; QA</div>
+        <div class="flex items-center justify-center text-center px-3 py-3 rounded-xl border border-zinc-800/80 bg-zinc-900/50 text-zinc-200 text-sm font-semibold hover:border-cyan-500/50 hover:text-cyan-300 transition-colors">Computer Vision</div>
+        <div class="flex items-center justify-center text-center px-3 py-3 rounded-xl border border-zinc-800/80 bg-zinc-900/50 text-zinc-200 text-sm font-semibold hover:border-cyan-500/50 hover:text-cyan-300 transition-colors">Linux &amp; Databases</div>
       </div>
     </div>
 
-    <!-- HOBBIES (Photographic Grid) -->
+    <!-- HOBBIES -->
     <div class="lg:col-span-12 rounded-3xl border border-zinc-800/60 bg-zinc-950 p-8 scroll-animate">
       <div class="mb-8 text-center md:text-left">
-        <h3 class="text-white font-bold text-xl">Fuera del teclado</h3>
-        <p class="text-zinc-500 mt-2 text-sm">Lo que mantiene mi creatividad fluyendo.</p>
+        <h3 class="text-white font-bold text-xl" data-es="Fuera del teclado" data-en="Beyond the Keyboard">Fuera del teclado</h3>
+        <p class="text-zinc-500 mt-2 text-sm" data-es="Lo que mantiene mi creatividad fluyendo." data-en="What keeps my creativity sharp.">Lo que mantiene mi creatividad fluyendo.</p>
       </div>
       
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 h-[240px] md:h-[280px]">
@@ -76,15 +84,20 @@ const hobbies = [
           <div class="relative rounded-2xl overflow-hidden group border border-zinc-800/50">
             <Image 
               src={act.image} 
-              alt={act.title} 
-              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-40 group-hover:opacity-90 grayscale group-hover:grayscale-0" 
+              alt={act.titleEs} 
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-45 group-hover:opacity-90 grayscale group-hover:grayscale-0" 
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent"></div>
-            <p class="absolute bottom-5 left-5 text-white font-bold text-sm tracking-widest uppercase">{act.title}</p>
+            <p
+              class="absolute bottom-5 left-5 text-white font-bold text-sm tracking-widest uppercase"
+              data-es={act.titleEs}
+              data-en={act.titleEn}
+            >
+              {act.titleEs}
+            </p>
           </div>
         ))}
       </div>
     </div>
-
   </div>
 </section>

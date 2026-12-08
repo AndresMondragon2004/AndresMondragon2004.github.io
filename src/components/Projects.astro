@@ -2,149 +2,324 @@
 interface Props {
   limit?: number;
   showTitle?: boolean;
+  showFilters?: boolean;
 }
 
-const { limit, showTitle = true } = Astro.props;
+const { limit, showTitle = true, showFilters = true } = Astro.props;
 
 const baseUrl = import.meta.env.BASE_URL;
 const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
 
 const allProjects = [
   {
-    title: "UESSJR Agenda",
-    eyebrow: "Plataforma Full-Stack",
-    description:
-      "Sistema integral en producción para gestión de jornadas académicas universitarias. Incluye control de asistencia offline con QR, un bot de Telegram y generación automatizada de constancias.",
-    problem:
-      "Digitalizar conferencias manejando asistencia masiva, evitando traslapes de horarios y permitiendo interacción en vivo (encuestas, Q&A) entre ponentes y estudiantes.",
-    result:
-      "App rankeada #1 en búsquedas orgánicas, manejando interacciones en tiempo real con WebSockets y protección de datos mediante RLS (Row Level Security).",
-    role: "Desarrollo Full-Stack, UI/UX y Arquitectura BD",
-    period: "En producción",
-    technologies: ["React", "Supabase", "PostgreSQL", "WebSockets", "Deno"],
-    githubUrl: "https://github.com/AndresMondragon2004/uessjr-agenda",
-    image: "images/uessjr.png", 
-    longDescription: "Desarrollé la plataforma UESSJR Agenda porque la gestión de eventos académicos dependía de procesos manuales. Construí el frontend con React y Vite, enfocándome en interfaces limpias y carga rápida. El backend usa Supabase (PostgreSQL) garantizando sincronización en tiempo real y seguridad mediante RLS. Además, integré generación automática de PDFs para las constancias y un Bot de Telegram que notifica a los organizadores. El mayor reto fue optimizar la base de datos para manejar la concurrencia masiva cuando cientos de alumnos escanean su QR de asistencia simultáneamente.",
+    category: "fullstack",
+    titleEs: "SIGRES-UMB",
+    titleEn: "SIGRES-UMB",
+    eyebrowEs: "Residencia Profesional • PWA Full-Stack",
+    eyebrowEn: "Academic Residency • Full-Stack PWA",
+    descriptionEs:
+      "Sistema integral multiusuario para gestionar el ciclo completo de residencias profesionales en la UMB, con 5 roles, seguridad RLS, JWT/JWKS/ES256 y firma criptográfica de documentos.",
+    descriptionEn:
+      "Multi-role Progressive Web App managing the full university internship lifecycle at UMB, featuring 5 roles, RLS policies, JWT/JWKS/ES256 auth, and cryptographic document verification.",
+    problemEs:
+      "Digitalizar expedientes, bitácoras, cronogramas y validaciones académicas dispersas bajo estricto apego al reglamento institucional.",
+    problemEn:
+      "Digitize scattered internship files, logs, schedules, and approvals under strict institutional regulations.",
+    resultEs:
+      "9 especificaciones por rol, esquema relacional de 10 tablas (Alembic), rotación de claves BFF, firma Ed25519 + SHA-256 y suites automatizadas (Pytest + API/UI).",
+    resultEn:
+      "9 role-based specs, 10-table Alembic schema, BFF key rotation, Ed25519 + SHA-256 QR verification, and automated Pytest/API/UI suites.",
+    roleEs: "Arquitectura Full-Stack, Seguridad, Requerimientos y QA",
+    roleEn: "Full-Stack Architecture, Security, Requirements & QA",
+    periodEs: "Sep 2026 – Actual",
+    periodEn: "Sep 2026 – Present",
+    technologies: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Supabase (RLS)", "Alembic", "Pytest"],
+    githubUrl: "https://github.com/AndresMondragon2004/Maquetado-SIGRES",
+    image: "images/sigres_umb.svg",
+    longDescriptionEs:
+      "Proyecto de residencia profesional para la UES San José del Rincón (UMB). Traduje el reglamento institucional a reglas de negocio verificables, 5 roles aislados con Row Level Security (RLS), autenticación ES256/JWKS con rotación de claves, y validación pública de documentos mediante Ed25519 + SHA-256. El repositorio público muestra las maquetas UI y la arquitectura de referencia.",
+    longDescriptionEn:
+      "Academic residency project for UMB (UES San José del Rincón). Translated institutional regulations into verifiable business rules, 5 isolated roles with Row Level Security (RLS), ES256/JWKS authentication with key rotation, and Ed25519 + SHA-256 QR document verification. The public repo hosts the UI mockups and architecture reference.",
+    accent: "from-cyan-500 to-sky-400",
+  },
+  {
+    category: "ai",
+    titleEs: "BASUR-IA",
+    titleEn: "BASUR-IA",
+    eyebrowEs: "IA Aplicada & Visión por Computadora",
+    eyebrowEn: "Applied AI & Computer Vision",
+    descriptionEs:
+      "Sistema inteligente de clasificación automática de residuos que agrupa 15 subclases reales en 6 categorías de reciclaje mediante YOLO11s-cls, dashboard web y prototipo Arduino/ESP32.",
+    descriptionEn:
+      "AI-powered automated waste-sorting system mapping 15 curated real-world subclasses into 6 recycling categories using YOLO11s-cls, a web dashboard, and Arduino/ESP32 integration.",
+    problemEs:
+      "Clasificar residuos difíciles del mundo real (PET deformado, empaques mixtos, orgánicos) con precisión suficiente para accionar una estación física.",
+    problemEn:
+      "Classify tricky real-world waste items (deformed PET, mixed packaging, organic waste) reliably enough to drive a physical sorting station.",
+    resultEs:
+      "92.3% de precisión reportada en evaluación de prototipo sobre 6 categorías, con curaduría de dataset propio e integración hardware-software.",
+    resultEn:
+      "92.3% reported prototype accuracy across 6 categories, with custom dataset curation and end-to-end hardware-software integration.",
+    roleEs: "Curaduría de Dataset, Visión por Computadora e Integración IoT",
+    roleEn: "Dataset Curation, Computer Vision & IoT Integration",
+    periodEs: "2026",
+    periodEn: "2026",
+    technologies: ["Python", "YOLO11s-cls", "OpenCV", "Arduino", "ESP32-CAM", "Web Dashboard"],
+    githubUrl: "https://github.com/AndresMondragon2004/BASUR-IA",
+    image: "images/basur_ia.svg",
+    longDescriptionEs:
+      "BASUR-IA integra visión artificial con actuación física en una estación de reciclaje inteligente. Se curaron 15 subclases complejas mapeadas a 6 contenedores (PET, latas, papel, orgánica, inorgánica y otros), conectando la inferencia de YOLO11s-cls con un panel web y electrónica Arduino/ESP32.",
+    longDescriptionEn:
+      "BASUR-IA combines computer vision with physical actuation for a smart recycling station. Curated 15 challenging subclasses mapped to 6 recycling bins (PET, cans, paper, organic, inorganic, other), connecting YOLO11s-cls inference to a web dashboard and Arduino/ESP32 electronics.",
+    accent: "from-emerald-400 to-cyan-400",
+  },
+  {
+    category: "fullstack",
+    titleEs: "AgendaUES",
+    titleEn: "AgendaUES",
+    eyebrowEs: "Desplegado en Producción • Eventos",
+    eyebrowEn: "Deployed System • Conference Portal",
+    descriptionEs:
+      "Portal web white-label utilizado en jornadas académicas universitarias reales. Incluye boletos QR, constancias PDF dinámicas, votación Q&A en tiempo real y bot de Telegram.",
+    descriptionEn:
+      "White-label web portal deployed for live university conferences, featuring QR digital tickets, dynamic PDF certificates, real-time Q&A voting, and an automated Telegram bot.",
+    problemEs:
+      "Digitalizar conferencias con alta asistencia, evitar traslapes y habilitar interacción en vivo entre ponentes y estudiantes.",
+    problemEn:
+      "Digitize high-attendance academic conferences, prevent scheduling conflicts, and enable live Q&A between speakers and students.",
+    resultEs:
+      "Utilizado en eventos reales de la UES San José del Rincón (mayo–junio 2026) con Supabase Realtime, RLS y emisión automatizada de constancias.",
+    resultEn:
+      "Used in live university events at UES San José del Rincón (May–Jun 2026) with Supabase Realtime, RLS, and automated PDF certificates.",
+    roleEs: "Desarrollo Full-Stack, UI/UX y Arquitectura BD",
+    roleEn: "Full-Stack Development, UI/UX & DB Architecture",
+    periodEs: "May – Jun 2026",
+    periodEn: "May – Jun 2026",
+    technologies: ["React", "Supabase", "PostgreSQL", "Realtime", "Telegram Bot", "Tailwind CSS"],
+    githubUrl: "https://github.com/AndresMondragon2004/Agenda-uessjr",
+    image: "images/uessjr.webp",
+    longDescriptionEs:
+      "Desarrollado para modernizar las jornadas académicas y culturales de la UMB UES SJR. Construido con React y Supabase (PostgreSQL + Realtime + RLS), integrando check-in por QR, generación dinámica de certificados PDF y un bot de Telegram para consultas automatizadas.",
+    longDescriptionEn:
+      "Built to modernize academic and cultural conferences at UMB UES SJR. Powered by React and Supabase (PostgreSQL + Realtime + RLS), featuring QR check-in, dynamic PDF certificates, and a Telegram bot for attendee inquiries.",
     accent: "from-cyan-500 to-cyan-300",
   },
   {
-    title: "Clasificador Agéntico de Frutas V4",
-    eyebrow: "Hardware & AI Agents",
-    description:
-      "Sistema autónomo que utiliza un agente LLM local (Qwen3-VL) para detectar frutas mediante visión por computadora y clasificarlas accionando servomotores.",
-    problem:
-      "Crear un puente entre el razonamiento visual complejo de una IA y actuadores de hardware físicos usando tool-calling en tiempo real.",
-    result:
-      "Un loop agéntico 100% local donde el LLM analiza imágenes de una webcam, decide inteligentemente y ejecuta endpoints HTTP para enviar comandos al Arduino.",
-    role: "Ingeniería de IA, Firmware y Backend Python",
-    period: "Reciente",
-    technologies: ["Python", "Arduino", "LLMs (LMStudio)", "Tool Calling", "VL53L0X Laser"],
+    category: "fullstack",
+    titleEs: "Sistema de Control Escolar",
+    titleEn: "School Management System",
+    eyebrowEs: "Desplegado en Vercel Serverless",
+    eyebrowEn: "Deployed on Vercel Serverless",
+    descriptionEs:
+      "Aplicación web CRUD de control escolar construida con FastAPI, SQLAlchemy y Supabase (PostgreSQL), maquetada con Tailwind CSS bajo estándares de accesibilidad WCAG 2.1.",
+    descriptionEn:
+      "Full-stack academic management CRUD built with FastAPI, SQLAlchemy, and Supabase (PostgreSQL), styled with Tailwind CSS under WCAG 2.1 accessibility standards.",
+    problemEs:
+      "Construir un backend Python serverless conectado a PostgreSQL en la nube con una interfaz accesible y rápida.",
+    problemEn:
+      "Build a serverless Python backend connected to cloud PostgreSQL with a fast, WCAG 2.1 compliant interface.",
+    resultEs:
+      "Desplegado exitosamente en Vercel Serverless con operaciones CRUD completas, ORM SQLAlchemy y diseño accesible.",
+    resultEn:
+      "Successfully deployed on Vercel Serverless with full CRUD operations, SQLAlchemy ORM, and accessible UI.",
+    roleEs: "Desarrollo Full-Stack & Despliegue Serverless",
+    roleEn: "Full-Stack Development & Serverless Deployment",
+    periodEs: "Ago 2026",
+    periodEn: "Aug 2026",
+    technologies: ["FastAPI", "SQLAlchemy", "PostgreSQL", "Supabase", "Tailwind CSS", "WCAG 2.1", "Vercel"],
+    githubUrl: "https://github.com/AndresMondragon2004/Sistema-de-control-escolar",
+    image: "images/control_escolar.svg",
+    longDescriptionEs:
+      "Sistema de gestión académica enfocado en buenas prácticas de accesibilidad web (WCAG 2.1) y despliegue ligero de APIs en Python mediante Vercel Serverless + Supabase PostgreSQL.",
+    longDescriptionEn:
+      "Academic management system focused on WCAG 2.1 web accessibility standards and lightweight Python API deployment on Vercel Serverless + Supabase PostgreSQL.",
+    accent: "from-sky-400 to-indigo-400",
+  },
+  {
+    category: "ai",
+    titleEs: "Clasificador Agéntico de Frutas V4",
+    titleEn: "Agentic Fruit Classifier V4",
+    eyebrowEs: "Hardware, VLM Local & FastMCP",
+    eyebrowEn: "Hardware, Local VLM & FastMCP",
+    descriptionEs:
+      "Sistema físico en banda transportadora que combina OpenCV, un Vision LLM local (Qwen3-VL vía LM Studio + FastMCP) y Arduino con sensor láser VL53L0X.",
+    descriptionEn:
+      "Physical conveyor-belt prototype combining OpenCV, a local Vision LLM (Qwen3-VL via LM Studio + FastMCP), and Arduino with a VL53L0X laser sensor.",
+    problemEs:
+      "Conectar razonamiento visual multimodal 100% local con actuadores físicos en tiempo real mediante tool-calling.",
+    problemEn:
+      "Bridge 100% local multimodal vision reasoning with physical hardware actuators in real time via tool-calling.",
+    resultEs:
+      "Pipeline offline donde el VLM inspecciona frames de OpenCV y ejecuta comandos MCP/HTTP hacia Arduino para separar frutas.",
+    resultEn:
+      "Offline pipeline where the VLM inspects OpenCV frames and dispatches MCP/HTTP commands to Arduino servos.",
+    roleEs: "Ingeniería de IA, FastMCP, Firmware y Python",
+    roleEn: "AI Engineering, FastMCP, Firmware & Python",
+    periodEs: "May 2026",
+    periodEn: "May 2026",
+    technologies: ["Python", "OpenCV", "LM Studio (Qwen3-VL)", "FastMCP", "Arduino", "VL53L0X"],
     githubUrl: "https://github.com/AndresMondragon2004/Clasificador-de-frutas-",
-    image: "images/fruit_sorter.png", 
-    longDescription: "Este proyecto fusiona IA generativa con hardware físico. En lugar de usar Machine Learning tradicional, implementé un LLM multimodal (Qwen3-VL local) que razona sobre la imagen que ve a través de la webcam. Programé un sistema en Python que intercepta la decisión del LLM mediante 'Tool Calling' y la traduce a pulsos enviados a un microcontrolador Arduino, el cual mueve servomotores para separar las frutas. Todo funciona sin conexión a internet.",
+    image: "images/fruit_sorter.webp",
+    longDescriptionEs:
+      "Fusiona modelos multimodales locales con hardware físico en una banda transportadora. El sistema captura frames optimizados con OpenCV, consulta a Qwen3-VL mediante LM Studio y FastMCP, y acciona servomotores vía Arduino sin depender de internet.",
+    longDescriptionEn:
+      "Combines local multimodal LLMs with physical hardware on a conveyor belt. Captures optimized frames with OpenCV, queries Qwen3-VL via LM Studio and FastMCP, and actuates Arduino servos completely offline.",
+    accent: "from-cyan-500 to-teal-300",
+  },
+  {
+    category: "ai",
+    titleEs: "Visión Artificial en Tiempo Real (Programa Delfín)",
+    titleEn: "Real-Time Computer Vision (Programa Delfín)",
+    eyebrowEs: "Investigación Científica • XXXI Congreso",
+    eyebrowEn: "Scientific Research • 31st Congress",
+    descriptionEs:
+      "Clasificador ligero de objetos en tiempo real desarrollado durante el XXXI Verano de la Investigación Científica usando descriptores HOG, Momentos de Hu y KNN.",
+    descriptionEn:
+      "Lightweight real-time object classifier developed during the 31st Programa Delfín research internship using HOG descriptors, Hu Moments, and KNN.",
+    problemEs:
+      "Clasificar objetos en tiempo real con eficiencia matemática sin depender de GPUs pesadas ni APIs en la nube.",
+    problemEn:
+      "Classify objects in real time with mathematical efficiency without heavy GPUs or cloud APIs.",
+    resultEs:
+      "Sistema funcional documentado y presentado mediante póster y ponencia en el congreso nacional del Programa Delfín (agosto 2026).",
+    resultEn:
+      "Working system documented and presented at the 31st Programa Delfín national scientific congress (Aug 2026).",
+    roleEs: "Investigador Verano Delfín • Python & OpenCV",
+    roleEn: "Research Intern • Python & OpenCV",
+    periodEs: "Ago 2026",
+    periodEn: "Aug 2026",
+    technologies: ["Python", "OpenCV", "HOG", "Hu Moments", "KNN", "Computer Vision"],
+    githubUrl: "https://github.com/AndresMondragon2004/Programa-delfin",
+    image: "images/programa_delfin.svg",
+    longDescriptionEs:
+      "Investigación aplicada en visión clásica por computadora para clasificación en tiempo real con extracción de descriptores de gradiente (HOG) e invariantes geométricos (Momentos de Hu) alimentando un clasificador KNN.",
+    longDescriptionEn:
+      "Applied classical computer vision research for real-time object classification combining gradient descriptors (HOG) and geometric invariants (Hu Moments) with a KNN classifier.",
+    accent: "from-purple-400 to-cyan-400",
+  },
+  {
+    category: "fullstack",
+    titleEs: "Sistema de Egresados UMB",
+    titleEn: "UMB Alumni Tracking System",
+    eyebrowEs: "Dashboard Institucional",
+    eyebrowEn: "Institutional Dashboard",
+    descriptionEs:
+      "Plataforma web para seguimiento, control y análisis estadístico de egresados de la Universidad Mexiquense del Bicentenario.",
+    descriptionEn:
+      "Web platform built for tracking, managing, and analyzing alumni statistics at Universidad Mexiquense del Bicentenario.",
+    problemEs:
+      "Centralizar el seguimiento de egresados con roles, visualización de datos y exportación a Excel.",
+    problemEn:
+      "Centralize alumni tracking with role-based access, analytics charts, and Excel exports.",
+    resultEs:
+      "Dashboard interactivo con gráficas estadísticas, control por roles y base de datos relacional en Supabase.",
+    resultEn:
+      "Interactive analytics dashboard with role-based access and Supabase PostgreSQL persistence.",
+    roleEs: "Desarrollo Full-Stack",
+    roleEn: "Full-Stack Development",
+    periodEs: "Mar 2026",
+    periodEn: "Mar 2026",
+    technologies: ["JavaScript", "React", "Supabase", "Tailwind CSS", "Chart.js"],
+    githubUrl: "https://github.com/AndresMondragon2004/Sistema_egresados_UMB",
+    image: "images/egresados.webp",
+    longDescriptionEs:
+      "Dashboard institucional para el seguimiento de egresados de la UES San José del Rincón con métricas visuales, exportación de reportes y control de acceso por roles.",
+    longDescriptionEn:
+      "Institutional alumni tracking dashboard for UES San José del Rincón featuring visual metrics, report exports, and role-based access control.",
     accent: "from-cyan-500 to-cyan-300",
   },
   {
-    title: "Sistema de Egresados UMB",
-    eyebrow: "Dashboard Institucional",
-    description:
-      "Plataforma web oficial para la Universidad Mexiquense del Bicentenario, diseñada para llevar el control, seguimiento y análisis estadístico de sus egresados.",
-    problem:
-      "La universidad necesitaba un sistema seguro y multiusuario para visualizar estadísticas en tiempo real y gestionar la base de datos de los egresados de diversas carreras.",
-    result:
-      "Un dashboard integral con gráficas interactivas, exportación a Excel, y un sistema de roles (Admin/Coordinador) con autenticación bcrypt y base de datos PostgreSQL.",
-    role: "Desarrollo Full-Stack (Next.js)",
-    period: "2026",
-    technologies: ["Next.js 14", "React", "Supabase", "TailwindCSS", "Chart.js"],
-    githubUrl: "https://github.com/AndresMondragon2004/sistema-egresados-umb",
-    image: "images/egresados.png", 
-    longDescription: "La Universidad requería una forma moderna de rastrear el éxito profesional de sus egresados. Lideré este Dashboard utilizando Next.js 14 y React, lo que permitió tener SSR para carga instantánea y excelente SEO. Diseñé un esquema relacional complejo y usé Chart.js para visualizar métricas de empleo, salarios y distribución. El sistema incluye autenticación robusta y protección de rutas para los administradores.",
-    accent: "from-cyan-500 to-cyan-300",
-  },
-  {
-    title: "Arquitectura Oracle 19c en Linux",
-    eyebrow: "Database Administration & SysAdmin",
-    description:
-      "Despliegue y configuración desde cero de una instancia robusta de Oracle Database 19c sobre un servidor Linux (Fedora), estableciendo una arquitectura cliente-servidor.",
-    problem:
-      "Superar estrictas barreras de seguridad del OS (SELinux, Firewalls), resolver dependencias corruptas y configurar manualmente listeners de red para acceso remoto.",
-    result:
-      "Base de datos 100% operativa (instancia 'umb') con Enterprise Manager (EM Express) accesible remotamente, gestión de Tablespaces y seguridad DDL/DML por roles.",
-    role: "Database Administrator (DBA) & SysAdmin",
-    period: "2026",
-    technologies: ["Oracle DB 19c", "Linux (Fedora)", "PL/SQL", "SELinux", "Bash Scripting"],
-    githubUrl: "https://github.com/AndresMondragon2004",
-    image: "images/oracle_linux.jpg", 
-    longDescription: "Como DBA, me enfrenté al reto de montar infraestructura empresarial desde un Linux limpio. Este proyecto automatiza la instalación de Oracle 19c, resolviendo conflictos del kernel y configurando políticas de firewall y SELinux. Diseñé tablespaces optimizados y habilité Oracle Enterprise Manager para monitorización remota, demostrando capacidad para trabajar en infraestructura crítica y DevOps.",
-    accent: "from-cyan-500 to-cyan-300",
-  },
-  {
-    title: "Pago Seguro Artesanal con Interledger",
-    eyebrow: "Fintech para comercio local",
-    description:
-      "Plataforma web pensada para ayudar a artesanos a vender con pagos digitales usando Open Payments.",
-    problem:
-      "Muchos vendedores locales no tienen una forma simple de cobrar en experiencias digitales.",
-    result:
-      "Prototipo funcional con flujo de pago, panel web y base para integrar Interledger en un caso real.",
-    role: "Frontend, integración y arquitectura del prototipo",
-    period: "Septiembre 2025",
-    technologies: ["React", "Vite", "Express", "Interledger API"],
+    category: "systems",
+    titleEs: "Pago Seguro Artesanal (Mención Honorífica)",
+    titleEn: "Pago Seguro Artesanal (Honorable Mention)",
+    eyebrowEs: "Hackathon Interledger • Team FourXPay",
+    eyebrowEn: "Interledger Hackathon • Team FourXPay",
+    descriptionEs:
+      "Plataforma web para artesanos que integra la API Open Payments de Interledger para ventas y donaciones internacionales sin fricción.",
+    descriptionEn:
+      "Web platform for local artisans integrating the Interledger Open Payments API for seamless cross-border sales and donations.",
+    problemEs:
+      "Facilitar cobros digitales internacionales a vendedores sin experiencia técnica evitando comisiones altas.",
+    problemEn:
+      "Enable international digital payments for non-technical local sellers without high gateway fees.",
+    resultEs:
+      "Mención Honorífica ante jurado internacional por viabilidad técnica e impacto social.",
+    resultEn:
+      "Awarded Honorable Mention by an international jury for technical viability and social impact.",
+    roleEs: "Frontend, Integración API y Arquitectura (Team FourXPay)",
+    roleEn: "Frontend, API Integration & Architecture (Team FourXPay)",
+    periodEs: "Sep 2025",
+    periodEn: "Sep 2025",
+    technologies: ["React", "Vite", "Express", "Interledger Open Payments API"],
     githubUrl: "https://github.com/owlok-afk/Interledger_program",
-    image: "images/interledger.png",
-    longDescription: "Para democratizar los pagos en el comercio local, integré el protocolo Interledger en este prototipo. Permite micro-transacciones instantáneas sin depender de las pasarelas de pago tradicionales (con altas comisiones). El frontend en React proporciona un flujo de checkout intuitivo, y el backend en Express gestiona los endpoints de ILP de forma totalmente segura.",
-    accent: "from-cyan-500 to-cyan-300",
+    image: "images/interledger.webp",
+    longDescriptionEs:
+      "Desarrollado con Team FourXPay durante el Hackathon Interledger. Permite micro-transacciones internacionales con un flujo guiado accesible para artesanos locales.",
+    longDescriptionEn:
+      "Built with Team FourXPay during the Interledger Hackathon, enabling international micro-transactions through an accessible guided checkout for local artisans.",
+    accent: "from-amber-400 to-cyan-400",
   },
   {
-    title: "OpenWallet",
-    eyebrow: "App móvil bancaria",
-    description:
-      "Wallet interactiva con comandos de voz, pagos por QR, programación de pagos y apoyo a streamers.",
-    problem:
-      "Las wallets suelen sentirse frías; el reto fue crear una experiencia más accesible y dinámica.",
-    result:
-      "App móvil en Expo con navegación, flujos de pago y funciones pensadas para escenarios de hackathon.",
-    role: "Diseño de experiencia, React Native y prototipado",
-    period: "Noviembre 2025",
-    technologies: ["React Native", "Expo", "Node.js"],
+    category: "systems",
+    titleEs: "OpenWallet (Finalista)",
+    titleEn: "OpenWallet (Finalist)",
+    eyebrowEs: "Hackathon CDMX • Team FourXPay",
+    eyebrowEn: "Hackathon CDMX • Team FourXPay",
+    descriptionEs:
+      "App móvil de micropagos en tiempo real orientada a creadores de contenido, con comandos de voz, pagos QR e integración Interledger.",
+    descriptionEn:
+      "Real-time micropayments mobile app for content creators featuring voice commands, QR payments, and Interledger integration.",
+    problemEs:
+      "Hacer las wallets móviles más accesibles y rápidas para donaciones en vivo y pagos cotidianos.",
+    problemEn:
+      "Make mobile wallets faster and more accessible for live creator donations and everyday payments.",
+    resultEs:
+      "Finalista entre decenas de equipos en el Hackathon CDMX por innovación en UX e integración técnica.",
+    resultEn:
+      "Placed as Finalist among dozens of teams at Hackathon CDMX for UX innovation and technical execution.",
+    roleEs: "UX, React Native / Expo y Prototipado (Team FourXPay)",
+    roleEn: "UX, React Native / Expo & Prototyping (Team FourXPay)",
+    periodEs: "Nov 2025",
+    periodEn: "Nov 2025",
+    technologies: ["React Native", "Expo", "Node.js", "Interledger API"],
     githubUrl: "https://github.com/owlok-afk/interledger_cdmx",
     image: "images/menu.jpg",
-    longDescription: "Creado durante un hackathon, OpenWallet busca humanizar las finanzas. Desarrollado nativamente con React Native y Expo, implementa funcionalidades avanzadas como lectura de QR y comandos de voz para ejecutar pagos. El enfoque principal fue la accesibilidad, asegurando que cualquier usuario sin importar sus capacidades pudiera enviar dinero.",
-    accent: "from-cyan-500 to-cyan-300",
+    longDescriptionEs:
+      "Creado con Team FourXPay en Hackathon CDMX. Integra lectura de QR y comandos de voz para ejecutar micropagos rápidos con foco en accesibilidad.",
+    longDescriptionEn:
+      "Built with Team FourXPay at Hackathon CDMX, integrating QR scanning and voice commands for fast, accessible micropayments.",
+    accent: "from-amber-400 to-cyan-400",
   },
   {
-    title: "Breakout Clone",
-    eyebrow: "Game development",
-    description:
-      "Recreación del clásico Breakout con físicas, colisiones, sonido y ritmo arcade.",
-    problem:
-      "El reto era entender la lógica de juego completa: input, estados, colisiones y feedback visual.",
-    result:
-      "Juego funcional en Godot que demuestra bases sólidas de programación interactiva.",
-    role: "Game logic, escenas y comportamiento de juego",
-    period: "Enero 2024",
-    technologies: ["Godot Engine", "GDScript"],
-    githubUrl: "https://github.com/AndresssUMB/Clone-Breakout",
-    image: "images/breakout.png",
-    longDescription: "Un proyecto puramente por amor al GameDev. Usando Godot Engine y GDScript, programé desde cero las físicas vectoriales, detección de colisiones AABB, y manejo de estado (Game Over, Score, Vidas). Fue un ejercicio profundo de lógica matemática aplicada a interfaces interactivas de 60fps constantes.",
-    accent: "from-cyan-500 to-cyan-300",
-  },
-  {
-    title: "Consultoría Web Interactiva",
-    eyebrow: "Web educativa",
-    description:
-      "Sitio orientado a guiar usuarios sin experiencia técnica en la elección de componentes tecnológicos.",
-    problem:
-      "Traducir conceptos técnicos a una navegación simple para personas que no programan.",
-    result:
-      "Interfaz clara con contenido organizado, decisiones guiadas y estructura web responsiva.",
-    role: "Maquetación, interacción y diseño responsivo",
-    period: "Enero 2023",
-    technologies: ["HTML5", "CSS3", "JavaScript"],
-    githubUrl: "https://github.com/AndresssUMB/Mi-pagina-web-Consultoria",
-    image: "images/consultoria_web.png",
-    longDescription: "Mi primera incursión seria en la creación de interfaces web. El diseño está enfocado en guiar a usuarios no técnicos a través de un cuestionario interactivo (usando Vanilla JS) para recomendarles configuraciones de hardware según sus necesidades reales. Totalmente responsivo sin usar frameworks pesados.",
-    accent: "from-cyan-500 to-cyan-300",
+    category: "systems",
+    titleEs: "Oracle 19c & Clúster Paralelo Linux",
+    titleEn: "Oracle 19c & Linux MPI Cluster",
+    eyebrowEs: "SysAdmin, DBA & Sistemas Distribuidos",
+    eyebrowEn: "SysAdmin, DBA & Distributed Systems",
+    descriptionEs:
+      "Despliegue de Oracle Database 19c sobre Fedora Linux (SELinux, listeners, EM Express) y clúster paralelo multi-nodo con OpenMPI, C, GMP y SSH.",
+    descriptionEn:
+      "Oracle Database 19c deployment on Fedora Linux (SELinux, listeners, EM Express) and a multi-node parallel OpenMPI cluster over SSH using C & GMP.",
+    problemEs:
+      "Configurar infraestructura empresarial y cómputo distribuido resolviendo barreras de red, SELinux y compatibilidad entre nodos Linux.",
+    problemEn:
+      "Configure enterprise DB infrastructure and distributed computing across Linux nodes, resolving networking, SELinux, and OpenMPI version mismatches.",
+    resultEs:
+      "Instancia Oracle 19c remota operativa y speedup paralelo medido en clúster Ubuntu/Fedora de múltiples nodos.",
+    resultEn:
+      "Operational remote Oracle 19c instance and measured parallel speedup on a multi-node Ubuntu/Fedora cluster.",
+    roleEs: "DBA, Linux SysAdmin & Cómputo Paralelo",
+    roleEn: "DBA, Linux SysAdmin & Parallel Computing",
+    periodEs: "2026",
+    periodEn: "2026",
+    technologies: ["Fedora / Ubuntu", "Oracle DB 19c", "OpenMPI", "C / GMP", "SSH", "SELinux"],
+    githubUrl: "https://github.com/AndresMondragon2004",
+    image: "images/oracle_linux.jpg",
+    longDescriptionEs:
+      "Experiencia práctica en infraestructura Linux: instalación y administración de Oracle 19c con Enterprise Manager remoto, además de configuración de clústeres multi-nodo por SSH ejecutando cómputo paralelo con OpenMPI y GMP.",
+    longDescriptionEn:
+      "Hands-on Linux infrastructure work: Oracle 19c installation and administration with remote Enterprise Manager, plus multi-node SSH cluster setup running parallel C/GMP workloads with OpenMPI.",
+    accent: "from-cyan-500 to-sky-400",
   },
 ];
 
@@ -152,84 +327,134 @@ const projects = limit ? allProjects.slice(0, limit) : allProjects;
 ---
 
 <section class={`${showTitle ? "min-h-screen py-20" : "py-10"} relative overflow-hidden`}>
-
   <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 w-full relative z-10">
     {showTitle && (
-      <div class="mb-16 max-w-3xl scroll-animate">
-        <span class="inline-flex rounded-full border px-4 py-1 text-sm font-bold brand-chip">
+      <div class="mb-10 max-w-3xl scroll-animate">
+        <span
+          class="inline-flex rounded-full border px-4 py-1 text-sm font-bold brand-chip"
+          data-es="Casos de estudio"
+          data-en="Case Studies"
+        >
           Casos de estudio
         </span>
-        <h1 class="mt-5 text-4xl md:text-5xl font-extrabold tracking-tight">
-          Proyectos que muestran cómo pienso, diseño y construyo.
+        <h1
+          class="mt-5 text-4xl md:text-5xl font-extrabold tracking-tight"
+          data-es="Proyectos con arquitectura real y resultados verificables."
+          data-en="Projects with real architecture and verifiable outcomes."
+        >
+          Proyectos con arquitectura real y resultados verificables.
         </h1>
-        <p class="mt-4 text-lg app-muted">
-          No solo son repositorios: cada proyecto tiene un problema, una decisión técnica y un resultado concreto.
+        <p
+          class="mt-4 text-lg app-muted"
+          data-es="Cada proyecto documenta un problema concreto, decisiones técnicas y evidencia real."
+          data-en="Every project documents a concrete problem, engineering trade-offs, and real evidence."
+        >
+          Cada proyecto documenta un problema concreto, decisiones técnicas y evidencia real.
         </p>
       </div>
     )}
 
-    <div class="grid gap-8 lg:gap-10">
+    {showFilters && !limit && (
+      <div class="mb-10 flex flex-wrap gap-2.5 scroll-animate" id="project-filters">
+        <button type="button" data-filter="all" class="filter-pill active-pill px-4 py-2 rounded-full text-sm font-bold border transition-all cursor-pointer bg-cyan-400 text-zinc-950 border-cyan-400" data-es="Todos (10)" data-en="All (10)">Todos (10)</button>
+        <button type="button" data-filter="fullstack" class="filter-pill px-4 py-2 rounded-full text-sm font-bold border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-cyan-500/50 transition-all cursor-pointer" data-es="Full-Stack (4)" data-en="Full-Stack (4)">Full-Stack (4)</button>
+        <button type="button" data-filter="ai" class="filter-pill px-4 py-2 rounded-full text-sm font-bold border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-cyan-500/50 transition-all cursor-pointer" data-es="IA & Visión (3)" data-en="AI & Vision (3)">IA &amp; Visión (3)</button>
+        <button type="button" data-filter="systems" class="filter-pill px-4 py-2 rounded-full text-sm font-bold border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-cyan-500/50 transition-all cursor-pointer" data-es="Hackathons & Sistemas (3)" data-en="Hackathons & Systems (3)">Hackathons &amp; Sistemas (3)</button>
+      </div>
+    )}
+
+    <div class="grid gap-8 lg:gap-10" id="projects-grid">
       {projects.map((project, index) => (
         <article
-          class="group tilt-card motion-card scroll-animate grid overflow-hidden rounded-2xl border border-zinc-800/50 bg-zinc-950 shadow-sm lg:grid-cols-[1fr_1fr] gap-0 items-stretch"
-          style={`--reveal-delay: ${(index % 3) * 100}ms`}
+          data-category={project.category}
+          class="project-card group tilt-card motion-card scroll-animate grid overflow-hidden rounded-2xl border border-zinc-800/60 bg-zinc-950 shadow-sm lg:grid-cols-[1fr_1fr] gap-0 items-stretch"
+          style={`--reveal-delay: ${(index % 3) * 80}ms`}
         >
           <div class={`relative min-h-64 lg:min-h-full overflow-hidden bg-zinc-950 motion-media ${index % 2 !== 0 ? 'lg:order-last border-l border-zinc-800/50' : 'border-r border-zinc-800/50'}`}>
-            <!-- Fondo difuminado para rellenar espacios -->
             <img
               src={normalizedBase + project.image}
               alt=""
-              class="absolute inset-0 h-full w-full object-cover blur-2xl opacity-40 scale-110"
+              class="absolute inset-0 h-full w-full object-cover blur-2xl opacity-35 scale-110"
               aria-hidden="true"
-            />
-            <!-- Imagen real completa -->
-            <img
-              src={normalizedBase + project.image}
-              alt={project.title}
-              class="absolute inset-0 h-full w-full object-contain p-4 md:p-8 drop-shadow-2xl transition-transform duration-500 opacity-90 group-hover:opacity-100 group-hover:scale-105"
               loading="lazy"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent pointer-events-none"></div>
+            <img
+              src={normalizedBase + project.image}
+              alt={project.titleEs}
+              class="absolute inset-0 h-full w-full object-contain p-4 md:p-6 drop-shadow-2xl transition-transform duration-500 opacity-95 group-hover:opacity-100 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/75 via-transparent to-transparent pointer-events-none"></div>
             <div class={`absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r ${project.accent}`}></div>
-            <div class="absolute left-5 top-5 rounded-full bg-black/60 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white backdrop-blur border border-white/10 shadow-lg">
-              {project.period}
+            <div
+              class="absolute left-5 top-5 rounded-full bg-black/70 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white backdrop-blur border border-white/10 shadow-lg"
+              data-es={project.periodEs}
+              data-en={project.periodEn}
+            >
+              {project.periodEs}
             </div>
           </div>
 
           <div class="flex flex-col p-6 md:p-8">
-            <span class="text-sm font-bold uppercase tracking-wide brand-text">
-              {project.eyebrow}
+            <span
+              class="text-sm font-bold uppercase tracking-wide brand-text"
+              data-es={project.eyebrowEs}
+              data-en={project.eyebrowEn}
+            >
+              {project.eyebrowEs}
             </span>
-            <h2 class="mt-2 text-2xl md:text-3xl font-extrabold app-text">
-              {project.title}
+            <h2
+              class="mt-2 text-2xl md:text-3xl font-extrabold app-text"
+              data-es={project.titleEs}
+              data-en={project.titleEn}
+            >
+              {project.titleEs}
             </h2>
-            <p class="mt-3 app-muted leading-relaxed">
-              {project.description}
+            <p
+              class="mt-3 app-muted leading-relaxed"
+              data-es={project.descriptionEs}
+              data-en={project.descriptionEn}
+            >
+              {project.descriptionEs}
             </p>
 
             <div class="mt-6 grid gap-4 md:grid-cols-2">
               <div class="rounded-xl app-surface-muted p-4">
-                <h3 class="text-sm font-bold app-text">Problema</h3>
-                <p class="mt-2 text-sm leading-relaxed app-muted">
-                  {project.problem}
+                <h3 class="text-sm font-bold app-text" data-es="Problema" data-en="Problem">Problema</h3>
+                <p
+                  class="mt-2 text-sm leading-relaxed app-muted"
+                  data-es={project.problemEs}
+                  data-en={project.problemEn}
+                >
+                  {project.problemEs}
                 </p>
               </div>
               <div class="rounded-xl app-surface-muted p-4">
-                <h3 class="text-sm font-bold app-text">Resultado</h3>
-                <p class="mt-2 text-sm leading-relaxed app-muted">
-                  {project.result}
+                <h3 class="text-sm font-bold app-text" data-es="Resultado" data-en="Outcome">Resultado</h3>
+                <p
+                  class="mt-2 text-sm leading-relaxed app-muted"
+                  data-es={project.resultEs}
+                  data-en={project.resultEn}
+                >
+                  {project.resultEs}
                 </p>
               </div>
             </div>
 
             <div class="mt-5 rounded-xl border border-subtle p-4">
-              <span class="text-xs font-bold uppercase tracking-wide app-muted">Mi rol</span>
-              <p class="mt-1 text-sm font-semibold app-text">{project.role}</p>
+              <span class="text-xs font-bold uppercase tracking-wide app-muted" data-es="Mi rol" data-en="My Role">Mi rol</span>
+              <p
+                class="mt-1 text-sm font-semibold app-text"
+                data-es={project.roleEs}
+                data-en={project.roleEn}
+              >
+                {project.roleEs}
+              </p>
             </div>
 
             <div class="mt-5 flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
-                <span class="rounded-lg border app-surface px-3 py-1 text-xs font-bold app-muted">
+                <span class="rounded-lg border app-surface px-3 py-1 text-xs font-bold text-zinc-300">
                   {tech}
                 </span>
               ))}
@@ -242,56 +467,47 @@ const projects = limit ? allProjects.slice(0, limit) : allProjects;
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 rounded-xl brand-button px-5 py-3 text-sm font-bold active:scale-95 transition-transform"
               >
-                Ver repositorio
+                <span data-es="Ver repositorio" data-en="View Repository">Ver repositorio</span>
                 <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386C24 5.373 18.627 0 12 0z"/>
                 </svg>
               </a>
               <button
-                class="open-modal-btn inline-flex items-center gap-2 rounded-xl border-2 brand-outline px-5 py-3 text-sm font-bold active:scale-95 transition-transform"
+                type="button"
+                class="open-modal-btn inline-flex items-center gap-2 rounded-xl border-2 brand-outline px-5 py-3 text-sm font-bold active:scale-95 transition-transform cursor-pointer"
                 data-target={`modal-${index}`}
+                data-es="Ver más detalles"
+                data-en="More details"
               >
                 Ver más detalles
               </button>
             </div>
           </div>
         </article>
-        
-        <!-- Dialog Modal para detalles extendidos -->
-        <dialog id={`modal-${index}`} class="m-auto bg-zinc-950 border border-zinc-800 rounded-2xl p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm max-w-4xl w-[95%] overflow-hidden shadow-2xl transition-all open:animate-in open:fade-in open:zoom-in-95 duration-200">
+
+        <!-- Dialog Modal -->
+        <dialog id={`modal-${index}`} class="m-auto bg-zinc-950 border border-zinc-800 rounded-2xl p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm max-w-4xl w-[95%] overflow-hidden shadow-2xl">
           <div class="relative max-h-[90vh] overflow-y-auto custom-scrollbar">
-            <button class="close-modal-btn fixed top-4 right-4 z-50 p-2 bg-black/60 hover:bg-black rounded-full text-white transition-colors border border-white/10" data-target={`modal-${index}`}>
+            <button type="button" class="close-modal-btn fixed top-4 right-4 z-50 p-2 bg-black/70 hover:bg-black rounded-full text-white transition-colors border border-white/10 cursor-pointer" data-target={`modal-${index}`} aria-label="Close">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
-            <div class="h-64 md:h-80 lg:h-96 overflow-hidden relative bg-zinc-950 flex items-center justify-center">
-              <!-- Fondo difuminado modal -->
+            <div class="h-64 md:h-80 overflow-hidden relative bg-zinc-950 flex items-center justify-center">
               <img src={normalizedBase + project.image} alt="" class="absolute inset-0 h-full w-full object-cover blur-3xl opacity-30 scale-125" aria-hidden="true" />
-              <!-- Imagen principal modal -->
-              <img src={normalizedBase + project.image} alt={project.title} class="relative w-full h-full object-contain p-4 md:p-8 drop-shadow-2xl z-10" />
+              <img src={normalizedBase + project.image} alt={project.titleEs} class="relative w-full h-full object-contain p-4 md:p-8 drop-shadow-2xl z-10" />
               <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 to-transparent z-10 pointer-events-none"></div>
             </div>
-            <div class="p-6 md:p-8 -mt-12 relative z-10">
-              <span class="inline-flex rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-xs font-bold text-cyan-400 mb-3">{project.eyebrow}</span>
-              <h3 class="text-3xl md:text-4xl font-extrabold text-white mb-6">{project.title}</h3>
-              
-              <div class="prose prose-invert prose-cyan max-w-none">
-                <p class="text-zinc-300 leading-relaxed text-base md:text-lg">{project.longDescription || project.description}</p>
-              </div>
-              
-              <div class="mt-8 flex flex-wrap gap-2">
+            <div class="p-6 md:p-8 -mt-10 relative z-10">
+              <span class="inline-flex rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-xs font-bold text-cyan-400 mb-3" data-es={project.eyebrowEs} data-en={project.eyebrowEn}>{project.eyebrowEs}</span>
+              <h3 class="text-3xl md:text-4xl font-extrabold text-white mb-5" data-es={project.titleEs} data-en={project.titleEn}>{project.titleEs}</h3>
+              <p class="text-zinc-300 leading-relaxed text-base md:text-lg" data-es={project.longDescriptionEs} data-en={project.longDescriptionEn}>{project.longDescriptionEs}</p>
+              <div class="mt-7 flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
-                  <span class="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1 text-xs font-bold text-zinc-400">
-                    {tech}
-                  </span>
+                  <span class="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1 text-xs font-bold text-zinc-300">{tech}</span>
                 ))}
               </div>
-              
               <div class="mt-8 pt-6 border-t border-zinc-800 flex justify-end">
-                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl brand-button px-5 py-3 text-sm font-bold active:scale-95 transition-transform">
-                  Ver en GitHub
-                  <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386C24 5.373 18.627 0 12 0z"/>
-                  </svg>
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl brand-button px-5 py-3 text-sm font-bold">
+                  <span data-es="Ver en GitHub" data-en="View on GitHub">Ver en GitHub</span>
                 </a>
               </div>
             </div>
@@ -304,75 +520,95 @@ const projects = limit ? allProjects.slice(0, limit) : allProjects;
 
 <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
 <script is:inline>
-  function initTilt() {
+  function initProjectsUI() {
     if (typeof VanillaTilt !== "undefined") {
       VanillaTilt.init(document.querySelectorAll(".tilt-card"), {
-        max: 5,
+        max: 3.5,
         speed: 400,
         glare: true,
-        "max-glare": 0.15,
-        scale: 1.02,
-        perspective: 1000,
+        "max-glare": 0.1,
+        scale: 1.01,
+        perspective: 1200,
       });
     }
-    
-    // Modal logic
-    const openBtns = document.querySelectorAll('.open-modal-btn');
-    const closeBtns = document.querySelectorAll('.close-modal-btn');
-    
-    openBtns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const targetId = e.currentTarget.getAttribute('data-target');
+
+    // Category filters
+    const filterButtons = document.querySelectorAll("#project-filters .filter-pill");
+    const cards = document.querySelectorAll("#projects-grid .project-card");
+    filterButtons.forEach((btn) => {
+      if (btn.dataset.filterBound) return;
+      btn.dataset.filterBound = "true";
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+        filterButtons.forEach((b) => {
+          b.classList.remove("bg-cyan-400", "text-zinc-950", "border-cyan-400");
+          b.classList.add("bg-zinc-900/80", "text-zinc-300", "border-zinc-800");
+        });
+        btn.classList.add("bg-cyan-400", "text-zinc-950", "border-cyan-400");
+        btn.classList.remove("bg-zinc-900/80", "text-zinc-300", "border-zinc-800");
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          if (filter === "all" || cat === filter) {
+            card.style.display = "";
+            card.classList.add("is-visible");
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+
+    // Modals
+    document.querySelectorAll(".open-modal-btn").forEach((btn) => {
+      if (btn.dataset.modalBound) return;
+      btn.dataset.modalBound = "true";
+      btn.addEventListener("click", (e) => {
+        const targetId = e.currentTarget.getAttribute("data-target");
         const dialog = document.getElementById(targetId);
         if (dialog) {
           dialog.showModal();
-          document.body.style.overflow = 'hidden'; // Evitar scroll de fondo
+          document.body.style.overflow = "hidden";
         }
       });
     });
 
-    closeBtns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const targetId = e.currentTarget.getAttribute('data-target');
+    document.querySelectorAll(".close-modal-btn").forEach((btn) => {
+      if (btn.dataset.modalBound) return;
+      btn.dataset.modalBound = "true";
+      btn.addEventListener("click", (e) => {
+        const targetId = e.currentTarget.getAttribute("data-target");
         const dialog = document.getElementById(targetId);
         if (dialog) {
           dialog.close();
-          document.body.style.overflow = ''; 
+          document.body.style.overflow = "";
         }
       });
     });
 
-    // Cerrar al hacer clic en el backdrop
-    const dialogs = document.querySelectorAll('dialog');
-    dialogs.forEach(dialog => {
-      dialog.addEventListener('click', (e) => {
+    document.querySelectorAll("dialog").forEach((dialog) => {
+      if (dialog.dataset.backdropBound) return;
+      dialog.dataset.backdropBound = "true";
+      dialog.addEventListener("click", (e) => {
         const rect = dialog.getBoundingClientRect();
-        const isInDialog = (rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
-          rect.left <= e.clientX && e.clientX <= rect.left + rect.width);
+        const isInDialog =
+          rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
+          rect.left <= e.clientX && e.clientX <= rect.left + rect.width;
         if (!isInDialog) {
           dialog.close();
-          document.body.style.overflow = '';
+          document.body.style.overflow = "";
         }
       });
     });
   }
-  
-  document.addEventListener('DOMContentLoaded', initTilt);
-  document.addEventListener('astro:page-load', initTilt);
+
+  document.addEventListener("DOMContentLoaded", initProjectsUI);
+  document.addEventListener("astro:page-load", initProjectsUI);
 </script>
+
 <style>
-  /* Scrollbar custom para el modal */
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.2);
-  }
+  .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 10px; }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.25); }
 </style>

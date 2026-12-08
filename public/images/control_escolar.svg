@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg3)"/>
+  <circle cx="670" cy="100" r="140" fill="#818cf8" fill-opacity="0.09"/>
+  <rect x="44" y="40" width="712" height="420" rx="18" fill="#111318" stroke="#27272a" stroke-width="1.5"/>
+  <rect x="74" y="76" width="215" height="28" rx="14" fill="#818cf8" fill-opacity="0.16" stroke="#818cf8" stroke-opacity="0.4"/>
+  <text x="181" y="94" fill="#a5b4fc" font-family="Segoe UI, Inter, sans-serif" font-size="12" font-weight="700" text-anchor="middle">DEPLOYED ON VERCEL SERVERLESS</text>
+  <text x="74" y="144" fill="#fafafa" font-family="Segoe UI, Inter, sans-serif" font-size="34" font-weight="800">Sistema de Control Escolar</text>
+  <text x="74" y="174" fill="#a1a1aa" font-family="Segoe UI, Inter, sans-serif" font-size="15">FastAPI + SQLAlchemy + Supabase PostgreSQL • WCAG 2.1 Accessible UI</text>
+  <rect x="74" y="212" width="312" height="106" rx="12" fill="#18181b" stroke="#27272a"/>
+  <text x="96" y="246" fill="#38bdf8" font-family="Segoe UI, Inter, sans-serif" font-size="18" font-weight="800">Serverless Python API</text>
+  <text x="96" y="272" fill="#d4d4d8" font-family="Segoe UI, Inter, sans-serif" font-size="13">FastAPI + SQLAlchemy ORM</text>
+  <text x="96" y="294" fill="#71717a" font-family="Segoe UI, Inter, sans-serif" font-size="12">Connected to Cloud PostgreSQL (Supabase)</text>
+  <rect x="414" y="212" width="312" height="106" rx="12" fill="#18181b" stroke="#27272a"/>
+  <text x="436" y="246" fill="#a5b4fc" font-family="Segoe UI, Inter, sans-serif" font-size="18" font-weight="800">WCAG 2.1 Accessibility</text>
+  <text x="436" y="272" fill="#d4d4d8" font-family="Segoe UI, Inter, sans-serif" font-size="13">Semantic HTML &amp; High Contrast</text>
+  <text x="436" y="294" fill="#71717a" font-family="Segoe UI, Inter, sans-serif" font-size="12">Full CRUD Workflows with Tailwind CSS</text>
+  <rect x="74" y="408" width="652" height="5" rx="3" fill="url(#accent3)"/>
+</svg>

@@ -7,53 +7,80 @@ const { showTitle = true } = Astro.props;
 
 const skillCategories = [
   {
-    title: "Frontend productivo",
-    description: "Interfaces responsivas, componentes reutilizables y experiencias rápidas.",
-    evidence: "Usado en portfolio, proyectos web e interfaces de hackathon.",
-    level: "Uso frecuente",
+    titleEs: "Frontend & Arquitectura UI",
+    titleEn: "Frontend & UI Architecture",
+    descriptionEs: "Interfaces responsivas, PWAs offline-first, accesibilidad WCAG 2.1 y flujos rápidos.",
+    descriptionEn: "Responsive interfaces, offline-first PWAs, WCAG 2.1 accessibility, and fast user flows.",
+    evidenceEs: "Aplicado en SIGRES-UMB, AgendaUES (en uso real), Control Escolar en Vercel y hackathons.",
+    evidenceEn: "Applied in SIGRES-UMB, AgendaUES (live university events), Control Escolar on Vercel, and hackathons.",
+    levelEs: "Uso frecuente",
+    levelEn: "Daily Stack",
     accent: "text-cyan-400",
-    technologies: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS", "Astro"],
+    technologies: ["React", "TypeScript", "JavaScript", "Vite", "Tailwind CSS", "Astro", "PWA"],
   },
   {
-    title: "Backend, BD e Infraestructura",
-    description: "APIs, lógica de servidor, bases de datos relacionales empresariales y administración de servidores.",
-    evidence: "Despliegues en producción usando Supabase/PostgreSQL, y configuración robusta de Oracle 19c en Linux.",
-    level: "Base sólida",
+    titleEs: "Backend, BD y Seguridad",
+    titleEn: "Backend, Databases & Security",
+    descriptionEs: "APIs REST con FastAPI, modelado relacional, migraciones, control de acceso por roles y autenticación segura.",
+    descriptionEn: "FastAPI REST APIs, relational modeling, migrations, role-based access control, and secure auth.",
+    evidenceEs: "SIGRES-UMB (10 tablas con Alembic, RLS, JWT/JWKS/ES256, firma Ed25519) y Oracle DB 19c en Linux.",
+    evidenceEn: "SIGRES-UMB (10 Alembic tables, RLS, JWT/JWKS/ES256, Ed25519 signing) and Oracle DB 19c on Linux.",
+    levelEs: "Base sólida",
+    levelEn: "Core Strength",
     accent: "text-cyan-400",
-    technologies: ["Oracle DB 19c", "PostgreSQL", "Supabase", "Node.js", "Deno", "Linux/Bash"],
+    technologies: ["Python", "FastAPI", "SQLAlchemy", "Alembic", "PostgreSQL", "Supabase (RLS)", "JWT/JWKS", "Node.js"],
   },
   {
-    title: "IA Aplicada y Hardware",
-    description: "Integración de Modelos de Lenguaje (LLMs) locales, visión por computadora y actuadores físicos.",
-    evidence: "Clasificador físico usando Qwen3-VL, Tool Calling, Python y microcontroladores Arduino.",
-    level: "Innovación Activa",
+    titleEs: "IA Aplicada, Visión y QA",
+    titleEn: "Applied AI, Vision & QA",
+    descriptionEs: "Evaluación de salidas de LLMs, fact-checking, pruebas automatizadas, visión por computadora e integración con hardware.",
+    descriptionEn: "LLM output evaluation, fact-checking, automated testing, computer vision, and hardware integration.",
+    evidenceEs: "BASUR-IA (YOLO11s-cls, 92.3%), Programa Delfín (HOG + Hu + KNN), FastMCP + Qwen3-VL y suites con Pytest.",
+    evidenceEn: "BASUR-IA (YOLO11s-cls, 92.3%), Programa Delfín (HOG + Hu + KNN), FastMCP + Qwen3-VL, and Pytest suites.",
+    levelEs: "Especialidad",
+    levelEn: "Focus Area",
     accent: "text-cyan-400",
-    technologies: ["Python", "LLMs Locales", "Tool Calling", "Arduino / C++", "Computer Vision"],
+    technologies: ["LLM Evaluation", "Pytest", "OpenCV", "YOLO11s-cls", "Ollama / LM Studio", "FastMCP", "Arduino / ESP32"],
   },
   {
-    title: "Herramientas de entrega",
-    description: "Control de versiones, despliegue, depuración y trabajo organizado.",
-    evidence: "Trabajo diario con GitHub, Vite, Astro y entornos Linux.",
-    level: "Flujo diario",
+    titleEs: "Linux, Sistemas y Entrega",
+    titleEn: "Linux, Systems & Delivery",
+    descriptionEs: "Administración diaria en Linux, cómputo paralelo, control de versiones, documentación técnica y despliegue.",
+    descriptionEn: "Daily Linux administration, parallel computing, version control, technical documentation, and deployment.",
+    evidenceEs: "Clúster paralelo OpenMPI en Fedora/Ubuntu vía SSH, Oracle 19c, Git/GitHub y despliegues en Vercel.",
+    evidenceEn: "Multi-node OpenMPI cluster on Fedora/Ubuntu via SSH, Oracle 19c, Git/GitHub, and Vercel deployments.",
+    levelEs: "Flujo diario",
+    levelEn: "Daily Workflow",
     accent: "text-cyan-400",
-    technologies: ["Git & GitHub", "Vite", "Docker", "Linux", "VS Code", "Figma"],
+    technologies: ["Linux (Fedora/Ubuntu)", "Git & GitHub", "OpenMPI / SSH", "Oracle DB 19c", "Docker", "Vercel"],
   },
 ];
 ---
 
 <section class={`${showTitle ? "min-h-[calc(100vh-80px)] py-16 md:py-20" : "py-10"} relative overflow-hidden`}>
-
   <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 w-full relative z-10">
     {showTitle && (
       <div class="mb-14 max-w-3xl scroll-animate">
-        <span class="inline-flex rounded-full border px-4 py-1 text-sm font-bold brand-chip">
+        <span
+          class="inline-flex rounded-full border px-4 py-1 text-sm font-bold brand-chip"
+          data-es="Stack técnico"
+          data-en="Tech Stack"
+        >
           Stack técnico
         </span>
-        <h1 class="mt-5 text-4xl md:text-5xl font-extrabold tracking-tight">
-          Herramientas que uso para pasar de idea a producto funcional.
+        <h1
+          class="mt-5 text-4xl md:text-5xl font-extrabold tracking-tight"
+          data-es="Herramientas con las que llevo ideas a sistemas funcionales."
+          data-en="Tools I use to turn requirements into working systems."
+        >
+          Herramientas con las que llevo ideas a sistemas funcionales.
         </h1>
-        <p class="mt-4 text-lg app-muted">
-          Me enfoco en tecnología práctica: interfaces claras, prototipos rápidos e integraciones que sí resuelven algo.
+        <p
+          class="mt-4 text-lg app-muted"
+          data-es="Enfoque práctico en ingeniería de software, evaluación de IA, bases de datos seguras y entornos Linux."
+          data-en="Practical focus on software engineering, AI evaluation, secure databases, and Linux environments."
+        >
+          Enfoque práctico en ingeniería de software, evaluación de IA, bases de datos seguras y entornos Linux.
         </p>
       </div>
     )}
@@ -62,13 +89,23 @@ const skillCategories = [
       {skillCategories.map((category, index) => (
         <article
           class="group motion-card rounded-2xl border border-zinc-800 bg-zinc-950 p-6 md:p-8 shadow-sm scroll-animate hover:border-cyan-500/30 transition-colors"
-          style={`--reveal-delay: ${(index % 2) * 150}ms`}
+          style={`--reveal-delay: ${(index % 2) * 120}ms`}
         >
           <div class="flex items-start justify-between gap-4">
             <div>
-              <span class={`text-xs font-bold uppercase tracking-wider ${category.accent}`}>{category.level}</span>
-              <h2 class="mt-2 text-2xl font-extrabold text-white">
-                {category.title}
+              <span
+                class={`text-xs font-bold uppercase tracking-wider ${category.accent}`}
+                data-es={category.levelEs}
+                data-en={category.levelEn}
+              >
+                {category.levelEs}
+              </span>
+              <h2
+                class="mt-2 text-2xl font-extrabold text-white"
+                data-es={category.titleEs}
+                data-en={category.titleEn}
+              >
+                {category.titleEs}
               </h2>
             </div>
             <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 group-hover:text-cyan-400 group-hover:border-cyan-500/50 transition-all">
@@ -78,16 +115,24 @@ const skillCategories = [
             </div>
           </div>
 
-          <p class="mt-4 text-zinc-400 leading-relaxed">
-            {category.description}
+          <p
+            class="mt-4 text-zinc-400 leading-relaxed"
+            data-es={category.descriptionEs}
+            data-en={category.descriptionEn}
+          >
+            {category.descriptionEs}
           </p>
-          <p class="mt-4 rounded-xl bg-zinc-900/50 border border-zinc-800/50 p-4 text-sm font-medium leading-relaxed text-zinc-300">
-            {category.evidence}
+          <p
+            class="mt-4 rounded-xl bg-zinc-900/50 border border-zinc-800/50 p-4 text-sm font-medium leading-relaxed text-zinc-300"
+            data-es={category.evidenceEs}
+            data-en={category.evidenceEn}
+          >
+            {category.evidenceEs}
           </p>
 
           <div class="mt-6 flex flex-wrap gap-2">
             {category.technologies.map((tech) => (
-              <span class="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-sm font-bold text-zinc-400 group-hover:border-zinc-700 transition-colors">
+              <span class="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-sm font-bold text-zinc-300 group-hover:border-cyan-500/30 transition-colors">
                 {tech}
               </span>
             ))}

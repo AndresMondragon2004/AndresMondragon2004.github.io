@@ -1,5 +1,5 @@
 ---
-// Header.astro - Logo mejorado con rutas corregidas
+// Header.astro - Navegación con indicador activo y toggle bilingüe ES/EN
 
 interface HeaderProps {
   currentPath?: string;
@@ -7,58 +7,78 @@ interface HeaderProps {
 
 const { currentPath = "/" } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL;
-
-// Normalizar baseUrl para asegurar que termine con /
 const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
 
 const navItems = [
-  { href: normalizedBase + "about/", label: "Acerca de mí" },
-  { href: normalizedBase + "skills/", label: "Habilidades" },
-  { href: normalizedBase + "projects/", label: "Proyectos" },
-  { href: normalizedBase + "blog/", label: "Blog" },
-  { href: normalizedBase + "contact/", label: "Contacto" },
+  { href: normalizedBase + "about/", es: "Acerca de mí", en: "About" },
+  { href: normalizedBase + "skills/", es: "Habilidades", en: "Skills" },
+  { href: normalizedBase + "projects/", es: "Proyectos", en: "Projects" },
+  { href: normalizedBase + "blog/", es: "Blog", en: "Blog" },
+  { href: normalizedBase + "contact/", es: "Contacto", en: "Contact" },
 ];
 ---
 
 <header
   id="main-header"
-  class="py-5 border-b fixed top-0 z-50 w-full app-surface backdrop-blur-xl transition-transform duration-300"
+  class="py-4 border-b fixed top-0 z-50 w-full app-surface backdrop-blur-xl transition-transform duration-300"
 >
-  <nav class="mx-auto px-4 max-w-screen-2xl flex justify-between items-center">
-    <!-- Logo / Nombre Mejorado -->
+  <nav class="mx-auto px-4 sm:px-6 max-w-screen-2xl flex justify-between items-center">
+    <!-- Logo -->
     <a
       href={normalizedBase}
       class="group flex items-center gap-2 transition-all"
     >
-      <span
-        class="font-bold text-xl sm:text-2xl brand-gradient-text"
-      >
+      <span class="font-bold text-xl sm:text-2xl brand-gradient-text">
         AndresDev
       </span>
-      <span
-        class="brand-text text-lg sm:text-xl font-mono group-hover:rotate-12 transition-transform"
-      >
+      <span class="brand-text text-lg sm:text-xl font-mono group-hover:rotate-12 transition-transform">
         &lt;/&gt;
       </span>
     </a>
 
     <!-- Enlaces de navegación (centro) -->
-    <div class="hidden md:flex items-center gap-x-6">
+    <div class="hidden md:flex items-center gap-x-7">
       {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            class="font-medium brand-link transition-colors relative group"
-          >
-            {item.label}
-            <span class="absolute -bottom-1 left-0 w-0 h-0.5 brand-gradient transition-all duration-300 group-hover:w-full" />
-          </a>
-        ))
+        navItems.map((item) => {
+          const isActive = currentPath === item.href || (item.href !== normalizedBase && currentPath.startsWith(item.href));
+          return (
+            <a
+              href={item.href}
+              data-es={item.es}
+              data-en={item.en}
+              class={`font-medium transition-colors relative group ${isActive ? 'text-cyan-400' : 'brand-link'}`}
+            >
+              {item.es}
+              <span class={`absolute -bottom-1 left-0 h-0.5 brand-gradient transition-all duration-300 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'}`} />
+            </a>
+          );
+        })
       }
     </div>
 
-    <div class="flex items-center gap-2">
+    <!-- Derecha: Toggle ES/EN + CV rápido + Menú móvil -->
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        onclick="window.togglePortfolioLang && window.togglePortfolioLang()"
+        class="lang-toggle-btn inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/90 p-0.5 text-xs font-bold transition-colors hover:border-cyan-500/50 cursor-pointer"
+        aria-label="Cambiar idioma / Switch language"
+        title="Cambiar idioma / Switch language"
+      >
+        <span data-lang-pill="es" class="px-2.5 py-1 rounded-full bg-cyan-400 text-zinc-950 transition-all">ES</span>
+        <span data-lang-pill="en" class="px-2.5 py-1 rounded-full text-zinc-400 transition-all">EN</span>
+      </button>
 
+      <a
+        href={normalizedBase + "CV_Jesus_Andres_Mondragon_EN.pdf"}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden lg:inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-bold text-cyan-300 hover:bg-cyan-400 hover:text-zinc-950 transition-all"
+        data-es="CV (PDF)"
+        data-en="Resume (PDF)"
+      >
+        CV (PDF)
+      </a>
 
       <!-- Botón de menú móvil -->
       <button
@@ -67,12 +87,7 @@ const navItems = [
         aria-label="Abrir menú"
         type="button"
       >
-        <svg
-          class="w-6 h-6"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             id="hamburger-icon"
             stroke-linecap="round"
@@ -87,18 +102,31 @@ const navItems = [
   </nav>
 
   <!-- Menú móvil Full-Screen Blur -->
-  <div class="md:hidden fixed inset-0 h-screen w-screen bg-zinc-950/80 backdrop-blur-2xl transition-all duration-500 opacity-0 pointer-events-none flex flex-col justify-center items-center gap-8 -z-10" id="mobile-menu">
+  <div class="md:hidden fixed inset-0 h-screen w-screen bg-zinc-950/90 backdrop-blur-2xl transition-all duration-500 opacity-0 pointer-events-none flex flex-col justify-center items-center gap-8 -z-10" id="mobile-menu">
     {
       navItems.map((item, index) => (
         <a
           href={item.href}
+          data-es={item.es}
+          data-en={item.en}
           class="text-3xl font-extrabold text-white mobile-nav-item transform translate-y-8 opacity-0 transition-all duration-500 active:scale-90 active:text-cyan-400"
-          style={`transition-delay: ${index * 100}ms`}
+          style={`transition-delay: ${index * 80}ms`}
         >
-          {item.label}
+          {item.es}
         </a>
       ))
     }
+    <a
+      href={normalizedBase + "CV_Jesus_Andres_Mondragon_EN.pdf"}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-es="Descargar CV (PDF)"
+      data-en="Download Resume (PDF)"
+      class="mt-4 px-6 py-3 rounded-xl border-2 border-cyan-400 text-cyan-300 font-bold text-lg mobile-nav-item transform translate-y-8 opacity-0 transition-all duration-500"
+      style="transition-delay: 420ms"
+    >
+      Descargar CV (PDF)
+    </a>
   </div>
 </header>
 
@@ -115,25 +143,17 @@ const navItems = [
     if (mobileMenuToggle && mobileMenu) {
       const newToggle = mobileMenuToggle.cloneNode(true);
       mobileMenuToggle.parentNode?.replaceChild(newToggle, mobileMenuToggle);
-      
+
       newToggle.addEventListener("click", () => {
         isMenuOpen = !isMenuOpen;
-        
         if (isMenuOpen) {
-          // Open menu
           mobileMenu.classList.remove("opacity-0", "pointer-events-none");
           mobileMenu.classList.add("opacity-100", "pointer-events-auto");
-          
-          // Animate items in
-          mobileNavItems.forEach(item => {
+          mobileNavItems.forEach((item) => {
             item.classList.remove("translate-y-8", "opacity-0");
             item.classList.add("translate-y-0", "opacity-100");
           });
-
-          // Change to X icon
           hamburgerIcon?.setAttribute("d", "M6 18L18 6M6 6l12 12");
-          
-          // Prevent body scroll
           document.body.style.overflow = "hidden";
         } else {
           closeMobileMenu();
@@ -145,45 +165,33 @@ const navItems = [
       isMenuOpen = false;
       mobileMenu?.classList.add("opacity-0", "pointer-events-none");
       mobileMenu?.classList.remove("opacity-100", "pointer-events-auto");
-      
-      // Animate items out
-      mobileNavItems.forEach(item => {
+      mobileNavItems.forEach((item) => {
         item.classList.add("translate-y-8", "opacity-0");
         item.classList.remove("translate-y-0", "opacity-100");
       });
-
-      // Change back to hamburger
       hamburgerIcon?.setAttribute("d", "M4 6h16M4 12h16M4 18h16");
-      
-      // Restore body scroll
       document.body.style.overflow = "";
     }
 
-    // Cerrar menú al hacer clic en un enlace
-    const mobileLinks = document.querySelectorAll("#mobile-menu a");
-    mobileLinks.forEach(link => {
+    document.querySelectorAll("#mobile-menu a").forEach((link) => {
       link.addEventListener("click", closeMobileMenu);
     });
 
-    // Smart Header Logic
     let lastScroll = 0;
-    window.addEventListener("scroll", () => {
-      if (isMenuOpen) return; // Don't hide header if menu is open
-      
+    const onScroll = () => {
+      if (isMenuOpen) return;
       const currentScroll = window.pageYOffset;
       if (currentScroll <= 0) {
         header?.classList.remove("-translate-y-full");
         return;
       }
-      
       if (currentScroll > lastScroll && currentScroll > 80) {
-        // Scroll Down
         header?.classList.add("-translate-y-full");
       } else {
-        // Scroll Up
         header?.classList.remove("-translate-y-full");
       }
       lastScroll = currentScroll;
-    });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
   });
 </script>

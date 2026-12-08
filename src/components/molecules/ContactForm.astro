@@ -1,94 +1,126 @@
 ---
 const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "";
+const baseUrl = import.meta.env.BASE_URL;
+const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
 ---
 
 <section class="w-full py-16 md:py-24">
   <div class="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-[0.9fr_1.1fr] md:px-8 lg:px-12">
     <div class="flex flex-col justify-center">
-      <span class="mb-4 w-fit rounded-full border px-4 py-1 text-sm font-semibold brand-chip">
-        Disponible para colaborar
+      <span
+        class="mb-4 w-fit rounded-full border px-4 py-1 text-sm font-semibold brand-chip"
+        data-es="Disponible para trabajo remoto"
+        data-en="Available for remote work"
+      >
+        Disponible para trabajo remoto
       </span>
-      <h1 class="text-4xl font-extrabold tracking-tight app-text md:text-5xl">
-        Hablemos de tu próxima idea.
+      <h1
+        class="text-4xl font-extrabold tracking-tight app-text md:text-5xl"
+        data-es="Hablemos de tu próximo proyecto."
+        data-en="Let's talk about your next project."
+      >
+        Hablemos de tu próximo proyecto.
       </h1>
-      <p class="mt-5 text-lg leading-relaxed app-muted">
-        Si necesitas una landing, una app web, una integración o quieres revisar
-        un proyecto técnico, cuéntame el contexto y te respondo con una propuesta clara.
+      <p
+        class="mt-5 text-lg leading-relaxed app-muted"
+        data-es="Disponible para proyectos remotos en desarrollo Full-Stack, evaluación de IA bilingüe (ES-MX / EN) y QA técnico."
+        data-en="Available for remote opportunities in Full-Stack development, bilingual AI evaluation (ES-MX / EN), and technical QA."
+      >
+        Disponible para proyectos remotos en desarrollo Full-Stack, evaluación de IA bilingüe (ES-MX / EN) y QA técnico.
       </p>
 
       <div class="mt-8 grid gap-3 text-sm app-muted">
         <a
+          href="mailto:jesusandresmt98@gmail.com"
+          class="inline-flex items-center justify-between gap-3 rounded-xl border app-surface px-4 py-3.5 font-semibold brand-link motion-card"
+        >
+          <span class="text-white">Email</span>
+          <span class="text-cyan-400">jesusandresmt98@gmail.com</span>
+        </a>
+        <a
           href="https://www.linkedin.com/in/jes%C3%BAs-andr%C3%A9s-mondrag%C3%B3n-tenorio-571842288/"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-3 rounded-lg border app-surface px-4 py-3 font-semibold brand-link motion-card"
+          class="inline-flex items-center justify-between gap-3 rounded-xl border app-surface px-4 py-3.5 font-semibold brand-link motion-card"
         >
-          LinkedIn
-          <span class="text-gray-400">Respuesta profesional</span>
+          <span class="text-white">LinkedIn</span>
+          <span class="text-zinc-400" data-es="Perfil profesional" data-en="Professional profile">Perfil profesional</span>
         </a>
         <a
           href="https://wa.me/527224676181"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-3 rounded-lg border app-surface px-4 py-3 font-semibold brand-link motion-card"
+          class="inline-flex items-center justify-between gap-3 rounded-xl border app-surface px-4 py-3.5 font-semibold brand-link motion-card"
         >
-          WhatsApp
-          <span class="text-gray-400">Contacto directo</span>
+          <span class="text-white">WhatsApp</span>
+          <span class="text-zinc-400" data-es="Contacto directo" data-en="Direct message">Contacto directo</span>
+        </a>
+        <a
+          href={normalizedBase + "CV_Jesus_Andres_Mondragon_EN.pdf"}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-between gap-3 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-3.5 font-semibold text-cyan-300 hover:bg-cyan-400 hover:text-zinc-950 transition-all"
+        >
+          <span data-es="Descargar CV (PDF en Inglés)" data-en="Download Resume (English PDF)">Descargar CV (PDF en Inglés)</span>
+          <span>PDF ↗</span>
         </a>
       </div>
     </div>
 
     <div class="relative">
-      <!-- Background glow effect that activates on focus -->
       <div id="contact-glow" class="absolute -inset-1 rounded-2xl bg-cyan-500/20 blur-xl transition-all duration-500 opacity-0"></div>
 
       <div class="relative rounded-2xl border app-surface p-6 shadow-xl md:p-8 motion-card">
         <div id="contact-success" class="hidden py-12 text-center">
-          <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
+          <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-900/40 text-emerald-300">
             <svg class="h-9 w-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
             </svg>
           </div>
-          <h2 class="text-2xl font-bold app-text">Gracias por escribir.</h2>
-          <p id="contact-success-message" class="mt-3 app-muted">
+          <h2 class="text-2xl font-bold app-text" data-es="Gracias por escribir." data-en="Thanks for reaching out.">Gracias por escribir.</h2>
+          <p id="contact-success-message" class="mt-3 app-muted" data-es="Mensaje enviado. Te responderé lo antes posible." data-en="Message ready. I will get back to you soon.">
             Mensaje enviado. Te responderé lo antes posible.
           </p>
           <button
             id="contact-reset"
             type="button"
             class="mt-8 rounded-lg border-2 brand-outline px-5 py-2 font-semibold"
+            data-es="Enviar otro mensaje"
+            data-en="Send another message"
           >
             Enviar otro mensaje
           </button>
         </div>
 
         <form id="contact-form" class="space-y-5" data-endpoint={contactEndpoint}>
-          <div id="contact-error" class="hidden rounded-lg border border-red-300 bg-red-50 p-4 text-sm font-medium text-red-800 dark:border-red-800 dark:bg-red-950/40 dark:text-red-200"></div>
+          <div id="contact-error" class="hidden rounded-lg border border-red-800 bg-red-950/40 p-4 text-sm font-medium text-red-200"></div>
 
           <label class="block">
-            <span class="mb-2 block text-sm font-bold app-muted">Nombre</span>
-            <input name="nombre" class="form-field" placeholder="Tu nombre" required />
+            <span class="mb-2 block text-sm font-bold app-muted" data-es="Nombre" data-en="Name">Nombre</span>
+            <input name="nombre" class="form-field" placeholder="Tu nombre" data-placeholder-es="Tu nombre" data-placeholder-en="Your name" required />
           </label>
 
           <label class="block">
-            <span class="mb-2 block text-sm font-bold app-muted">Correo electrónico</span>
-            <input name="correo" type="email" class="form-field" placeholder="tu@email.com" required />
+            <span class="mb-2 block text-sm font-bold app-muted" data-es="Correo electrónico" data-en="Email">Correo electrónico</span>
+            <input name="correo" type="email" class="form-field" placeholder="tu@email.com" data-placeholder-es="tu@email.com" data-placeholder-en="you@email.com" required />
           </label>
 
           <label class="block">
-            <span class="mb-2 block text-sm font-bold app-muted">Asunto</span>
-            <input name="asunto" class="form-field" placeholder="Landing page, app, colaboración..." required />
+            <span class="mb-2 block text-sm font-bold app-muted" data-es="Asunto" data-en="Subject">Asunto</span>
+            <input name="asunto" class="form-field" placeholder="Proyecto web, rol remoto, colaboración..." data-placeholder-es="Proyecto web, rol remoto, colaboración..." data-placeholder-en="Web project, remote role, collaboration..." required />
           </label>
 
           <label class="block">
-            <span class="mb-2 block text-sm font-bold app-muted">Mensaje</span>
-            <textarea name="mensaje" class="form-field min-h-36 resize-none" placeholder="Cuéntame qué necesitas construir, mejorar o resolver." required></textarea>
+            <span class="mb-2 block text-sm font-bold app-muted" data-es="Mensaje" data-en="Message">Mensaje</span>
+            <textarea name="mensaje" class="form-field min-h-36 resize-none" placeholder="Cuéntame qué necesitas construir, mejorar o resolver." data-placeholder-es="Cuéntame qué necesitas construir, mejorar o resolver." data-placeholder-en="Tell me about the project or role you have in mind." required></textarea>
           </label>
 
           <button
             id="contact-submit"
             type="submit"
-            class="w-full rounded-lg brand-button px-6 py-4 font-bold shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+            class="w-full rounded-lg brand-button px-6 py-4 font-bold shadow-lg disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+            data-es="Enviar mensaje"
+            data-en="Send message"
           >
             Enviar mensaje
           </button>
@@ -99,76 +131,72 @@ const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || "";
 </section>
 
 <script>
-  const form = document.getElementById("contact-form") as HTMLFormElement | null;
-  const submitButton = document.getElementById("contact-submit") as HTMLButtonElement | null;
-  const errorBox = document.getElementById("contact-error");
-  const successBox = document.getElementById("contact-success");
-  const successMessage = document.getElementById("contact-success-message");
-  const resetButton = document.getElementById("contact-reset");
-  const glow = document.getElementById("contact-glow");
+  document.addEventListener("astro:page-load", () => {
+    const form = document.getElementById("contact-form") as HTMLFormElement | null;
+    const submitButton = document.getElementById("contact-submit") as HTMLButtonElement | null;
+    const errorBox = document.getElementById("contact-error");
+    const successBox = document.getElementById("contact-success");
+    const successMessage = document.getElementById("contact-success-message");
+    const resetButton = document.getElementById("contact-reset");
+    const glow = document.getElementById("contact-glow");
 
-  function showError(message: string) {
-    if (!errorBox) return;
-    errorBox.textContent = message;
-    errorBox.classList.remove("hidden");
-  }
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = "true";
 
-  function hideError() {
-    errorBox?.classList.add("hidden");
-  }
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      errorBox?.classList.add("hidden");
 
-  form?.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    hideError();
+      const endpoint = form.dataset.endpoint || "";
+      const data = new FormData(form);
+      const nombre = String(data.get("nombre") || "").trim();
+      const correo = String(data.get("correo") || "").trim();
+      const asunto = String(data.get("asunto") || "").trim();
+      const mensaje = String(data.get("mensaje") || "").trim();
 
-    const endpoint = form.dataset.endpoint || "";
-    const data = new FormData(form);
-    const payload = {
-      nombre: String(data.get("nombre") || "").trim(),
-      correo: String(data.get("correo") || "").trim(),
-      asunto: String(data.get("asunto") || "").trim(),
-      mensaje: String(data.get("mensaje") || "").trim(),
-      source: "portfolio",
-      submittedAt: new Date().toISOString(),
-    };
-
-    submitButton?.setAttribute("disabled", "true");
-    if (submitButton) submitButton.textContent = "Enviando...";
-
-    try {
       if (!endpoint) {
-        throw new Error("Missing PUBLIC_CONTACT_ENDPOINT");
+        const subject = encodeURIComponent(`[Portfolio] ${asunto}`);
+        const body = encodeURIComponent(`From: ${nombre} (${correo})\n\n${mensaje}`);
+        window.location.href = `mailto:jesusandresmt98@gmail.com?subject=${subject}&body=${body}`;
+        form.classList.add("hidden");
+        successBox?.classList.remove("hidden");
+        glow?.classList.add("scale-105", "opacity-40");
+        if (successMessage) {
+          successMessage.textContent =
+            document.documentElement.lang === "en"
+              ? "Opened your email client to send the message directly to jesusandresmt98@gmail.com."
+              : "Abrí tu cliente de correo para enviar el mensaje directo a jesusandresmt98@gmail.com.";
+        }
+        form.reset();
+        return;
       }
 
-      await fetch(endpoint, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      form.classList.add("hidden");
-      successBox?.classList.remove("hidden");
-      glow?.classList.add("scale-105", "opacity-40");
-      if (successMessage) {
-        successMessage.textContent = "Mensaje enviado. Te responderé lo antes posible.";
+      submitButton?.setAttribute("disabled", "true");
+      try {
+        await fetch(endpoint, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nombre, correo, asunto, mensaje, source: "portfolio", submittedAt: new Date().toISOString() }),
+        });
+        form.classList.add("hidden");
+        successBox?.classList.remove("hidden");
+        glow?.classList.add("scale-105", "opacity-40");
+        form.reset();
+      } catch {
+        if (errorBox) {
+          errorBox.textContent = "Could not send automatically. Please email jesusandresmt98@gmail.com directly.";
+          errorBox.classList.remove("hidden");
+        }
+      } finally {
+        submitButton?.removeAttribute("disabled");
       }
-      form.reset();
-    } catch (error) {
-      showError(
-        endpoint
-          ? "No pude enviar el mensaje. También puedes escribirme por LinkedIn o WhatsApp."
-          : "Falta configurar PUBLIC_CONTACT_ENDPOINT. Mientras tanto, escríbeme por LinkedIn o WhatsApp."
-      );
-    } finally {
-      submitButton?.removeAttribute("disabled");
-      if (submitButton) submitButton.textContent = "Enviar mensaje";
-    }
-  });
+    });
 
-  resetButton?.addEventListener("click", () => {
-    successBox?.classList.add("hidden");
-    form?.classList.remove("hidden");
-    glow?.classList.remove("scale-105", "opacity-40");
+    resetButton?.addEventListener("click", () => {
+      successBox?.classList.add("hidden");
+      form.classList.remove("hidden");
+      glow?.classList.remove("scale-105", "opacity-40");
+    });
   });
 </script>

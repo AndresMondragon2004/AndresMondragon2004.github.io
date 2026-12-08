@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-// BaseLayout.astro - Layout base con OG tags, Google Fonts & scroll animations
+// BaseLayout.astro - Layout base con OG tags, Google Fonts, scroll progress, spotlight & ES/EN toggle
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { ClientRouter } from 'astro:transitions';
@@ -12,8 +12,8 @@ interface Props {
 }
 
 const { 
-  title = 'AndresDev | Portafolio', 
-  description = 'Jesús Andrés Mondragón Tenorio — Estudiante de Ingeniería en Sistemas y Desarrollador Web Full Stack',
+  title = 'AndresDev | Full-Stack, Applied AI & QA', 
+  description = 'Jesús Andrés Mondragón Tenorio — Computer Systems Engineering Senior (94/100 GPA) | Full-Stack, Applied AI, QA & Linux (Mexico, Remote)',
   ogImage = '/images/og-default.svg'
 } = Astro.props;
 
@@ -54,20 +54,12 @@ const canonicalUrl = siteUrl + Astro.url.pathname;
 
     <title>{title}</title>
     <ClientRouter />
-    <script define:vars={{ originalTitle: title }}>
-      // Tab Visibility (Dynamic Title)
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          document.title = '👀 ¡Vuelve! Me faltó mostrarte algo...';
-        } else {
-          document.title = originalTitle;
-        }
-      });
-    </script>
   </head>
   
   <body class="transition-colors flex flex-col min-h-screen" style="font-family: 'Inter', sans-serif;">
-    
+    <!-- Top Scroll Progress Bar -->
+    <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
+
     <!-- Header sticky -->
     <Header currentPath={Astro.url.pathname} />
 
@@ -79,45 +71,111 @@ const canonicalUrl = siteUrl + Astro.url.pathname;
     <!-- Footer -->
     <Footer />
 
-    <!-- Scroll animation observer -->
+    <!-- Scroll animations, spotlight glow, progress bar & ES/EN i18n -->
     <script is:inline>
-      function initScrollAnimations() {
+      function applyPortfolioLang(lang) {
+        const current = lang === 'en' ? 'en' : 'es';
+        localStorage.setItem('portfolio_lang', current);
+        document.documentElement.lang = current;
+
+        document.querySelectorAll('[data-es][data-en]').forEach((el) => {
+          const val = el.getAttribute(current === 'en' ? 'data-en' : 'data-es');
+          if (val !== null) {
+            if (el.hasAttribute('data-html')) {
+              el.innerHTML = val;
+            } else {
+              el.textContent = val;
+            }
+          }
+        });
+
+        document.querySelectorAll('[data-placeholder-es][data-placeholder-en]').forEach((el) => {
+          const val = el.getAttribute(current === 'en' ? 'data-placeholder-en' : 'data-placeholder-es');
+          if (val !== null) el.setAttribute('placeholder', val);
+        });
+
+        document.querySelectorAll('.lang-toggle-btn').forEach((btn) => {
+          const esSpan = btn.querySelector('[data-lang-pill="es"]');
+          const enSpan = btn.querySelector('[data-lang-pill="en"]');
+          if (esSpan && enSpan) {
+            if (current === 'en') {
+              enSpan.classList.add('bg-cyan-400', 'text-zinc-950');
+              enSpan.classList.remove('text-zinc-400');
+              esSpan.classList.remove('bg-cyan-400', 'text-zinc-950');
+              esSpan.classList.add('text-zinc-400');
+            } else {
+              esSpan.classList.add('bg-cyan-400', 'text-zinc-950');
+              esSpan.classList.remove('text-zinc-400');
+              enSpan.classList.remove('bg-cyan-400', 'text-zinc-950');
+              enSpan.classList.add('text-zinc-400');
+            }
+          }
+        });
+      }
+
+      window.togglePortfolioLang = function () {
+        const current = localStorage.getItem('portfolio_lang') || 'es';
+        applyPortfolioLang(current === 'es' ? 'en' : 'es');
+      };
+
+      function initEnhancements() {
+        // 1. Apply saved language
+        const savedLang = localStorage.getItem('portfolio_lang') || 'es';
+        applyPortfolioLang(savedLang);
+
+        // 2. Scroll Reveal (reveal once cleanly, never flicker out)
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const scrollElements = document.querySelectorAll(
           '.scroll-animate, .scroll-animate-left, .scroll-animate-right, .scroll-animate-scale'
         );
 
-        if (prefersReducedMotion) {
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
           scrollElements.forEach((el) => el.classList.add('is-visible'));
-          return;
+        } else {
+          const observer = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
+          );
+          scrollElements.forEach((el) => observer.observe(el));
         }
 
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-              } else {
-                entry.target.classList.remove('is-visible');
-              }
-            });
-          },
-          {
-            threshold: 0.1,
-            rootMargin: '0px 0px -40px 0px',
-          }
-        );
+        // 3. Spotlight mouse tracking on .motion-card
+        document.querySelectorAll('.motion-card').forEach((card) => {
+          if (card.dataset.spotlightBound) return;
+          card.dataset.spotlightBound = 'true';
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+          });
+        });
 
-        scrollElements.forEach((el) => observer.observe(el));
+        // 4. Scroll progress bar
+        const progressBar = document.getElementById('scroll-progress');
+        const updateProgress = () => {
+          if (!progressBar) return;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+          progressBar.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+        };
+        window.removeEventListener('scroll', window.__progressHandler);
+        window.__progressHandler = updateProgress;
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
       }
-      
-      // En Astro con ViewTransitions, necesitamos ejecutar esto en cada navegación
-      document.addEventListener('astro:page-load', initScrollAnimations);
-      // Fallback para carga inicial directa (por si acaso)
+
+      document.addEventListener('astro:page-load', initEnhancements);
       if (document.readyState === 'complete' || document.readyState === 'interactive') {
-        initScrollAnimations();
+        initEnhancements();
       } else {
-        document.addEventListener('DOMContentLoaded', initScrollAnimations);
+        document.addEventListener('DOMContentLoaded', initEnhancements);
       }
     </script>
 

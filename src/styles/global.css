@@ -145,9 +145,48 @@ body {
   opacity: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--brand-primary) 16%, transparent), transparent 34%),
-    radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--brand-accent) 12%, transparent), transparent 30%);
-  transition: opacity 180ms ease;
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--brand-primary) 18%, transparent), transparent 60%);
+  transition: opacity 220ms ease;
+}
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  z-index: 60;
+  background: linear-gradient(90deg, #06b6d4, #22d3ee, #38bdf8);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+  transition: width 80ms linear;
+  pointer-events: none;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animated-gradient-text {
+  background-size: 200% 200%;
+  animation: gradientShift 5s ease infinite;
+}
+
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(16px, -18px, 0) scale(1.06);
+  }
+}
+
+.orb-float {
+  animation: orbFloat 10s ease-in-out infinite;
 }
 
 .motion-card:hover {
