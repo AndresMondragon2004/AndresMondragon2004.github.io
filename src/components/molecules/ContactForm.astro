@@ -23,10 +23,10 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
       </h1>
       <p
         class="mt-5 text-lg leading-relaxed app-muted"
-        data-es="Disponible para proyectos remotos en desarrollo Full-Stack, evaluación de IA bilingüe (ES-MX / EN) y QA técnico."
-        data-en="Available for remote opportunities in Full-Stack development, bilingual AI evaluation (ES-MX / EN), and technical QA."
+        data-es="Disponible para puestos Junior / Trainee y proyectos remotos en desarrollo Full-Stack, Backend (Python/FastAPI), IA aplicada (RAG/MCP) y QA técnico."
+        data-en="Open to Junior / Trainee roles and remote opportunities in Full-Stack development, Backend (Python/FastAPI), Applied AI (RAG/MCP), and technical QA."
       >
-        Disponible para proyectos remotos en desarrollo Full-Stack, evaluación de IA bilingüe (ES-MX / EN) y QA técnico.
+        Disponible para puestos Junior / Trainee y proyectos remotos en desarrollo Full-Stack, Backend (Python/FastAPI), IA aplicada (RAG/MCP) y QA técnico.
       </p>
 
       <div class="mt-8 grid gap-3 text-sm app-muted">
@@ -38,13 +38,22 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
           <span class="text-cyan-400">jesusandresmt98@gmail.com</span>
         </a>
         <a
-          href="https://www.linkedin.com/in/jes%C3%BAs-andr%C3%A9s-mondrag%C3%B3n-tenorio-571842288/"
+          href="https://www.linkedin.com/in/jesus-andres-mondragon/"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center justify-between gap-3 rounded-xl border app-surface px-4 py-3.5 font-semibold brand-link motion-card"
         >
           <span class="text-white">LinkedIn</span>
-          <span class="text-zinc-400" data-es="Perfil profesional" data-en="Professional profile">Perfil profesional</span>
+          <span class="text-zinc-400">linkedin.com/in/jesus-andres-mondragon</span>
+        </a>
+        <a
+          href="https://destraba.mondralab.workers.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-between gap-3 rounded-xl border app-surface px-4 py-3.5 font-semibold brand-link motion-card"
+        >
+          <span class="text-white">MondraLab · Destraba</span>
+          <span class="text-emerald-400" data-es="App en vivo ↗" data-en="Live App ↗">App en vivo ↗</span>
         </a>
         <a
           href="https://wa.me/527224676181"
@@ -55,15 +64,26 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
           <span class="text-white">WhatsApp</span>
           <span class="text-zinc-400" data-es="Contacto directo" data-en="Direct message">Contacto directo</span>
         </a>
-        <a
-          href={normalizedBase + "CV_Jesus_Andres_Mondragon_EN.pdf"}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center justify-between gap-3 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-3.5 font-semibold text-cyan-300 hover:bg-cyan-400 hover:text-zinc-950 transition-all"
-        >
-          <span data-es="Descargar CV (PDF en Inglés)" data-en="Download Resume (English PDF)">Descargar CV (PDF en Inglés)</span>
-          <span>PDF ↗</span>
-        </a>
+        <div class="grid grid-cols-2 gap-3">
+          <a
+            href={normalizedBase + "CV_Jesus_Andres_Mondragon_ES.pdf"}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-between gap-2 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-3.5 font-semibold text-cyan-300 hover:bg-cyan-400 hover:text-zinc-950 transition-all"
+          >
+            <span data-es="CV (Español)" data-en="Resume (ES)">CV (Español)</span>
+            <span>PDF ↗</span>
+          </a>
+          <a
+            href={normalizedBase + "CV_Jesus_Andres_Mondragon_EN.pdf"}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-between gap-2 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-3.5 font-semibold text-cyan-300 hover:bg-cyan-400 hover:text-zinc-950 transition-all"
+          >
+            <span data-es="CV (Inglés)" data-en="Resume (EN)">CV (Inglés)</span>
+            <span>PDF ↗</span>
+          </a>
+        </div>
       </div>
     </div>
 

@@ -12,8 +12,8 @@ interface Props {
 }
 
 const { 
-  title = 'AndresDev | Full-Stack, Applied AI & QA', 
-  description = 'Jesús Andrés Mondragón Tenorio — Computer Systems Engineering Senior (94/100 GPA) | Full-Stack, Applied AI, QA & Linux (Mexico, Remote)',
+  title = 'Jesús Andrés · MondraLab | Software & Applied AI Engineer', 
+  description = 'Jesús Andrés Mondragón Tenorio — Computer Systems Engineering Senior (94/100 GPA) | Full-Stack, Backend & Applied AI (Python, FastAPI, React, TypeScript, PostgreSQL, MCP/RAG) — Mexico (Remote)',
   ogImage = '/images/og-default.svg'
 } = Astro.props;
 
@@ -39,7 +39,7 @@ const canonicalUrl = siteUrl + Astro.url.pathname;
     <meta property="og:description" content={description} />
     <meta property="og:image" content={siteUrl + ogImage} />
     <meta property="og:locale" content="es_MX" />
-    <meta property="og:site_name" content="AndresDev" />
+    <meta property="og:site_name" content="MondraLab · Jesús Andrés" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -92,6 +92,11 @@ const canonicalUrl = siteUrl + Astro.url.pathname;
         document.querySelectorAll('[data-placeholder-es][data-placeholder-en]').forEach((el) => {
           const val = el.getAttribute(current === 'en' ? 'data-placeholder-en' : 'data-placeholder-es');
           if (val !== null) el.setAttribute('placeholder', val);
+        });
+
+        document.querySelectorAll('[data-href-es][data-href-en]').forEach((el) => {
+          const val = el.getAttribute(current === 'en' ? 'data-href-en' : 'data-href-es');
+          if (val !== null) el.setAttribute('href', val);
         });
 
         document.querySelectorAll('.lang-toggle-btn').forEach((btn) => {

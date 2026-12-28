@@ -29,10 +29,10 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
               <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400"></span>
             </span>
             <span
-              data-es="Full-Stack, IA Aplicada y QA • Disponible Remoto"
-              data-en="Full-Stack, Applied AI & QA • Available Remote"
+              data-es="Full-Stack, Backend e IA Aplicada • Disponible Remoto"
+              data-en="Full-Stack, Backend & Applied AI • Available Remote"
             >
-              Full-Stack, IA Aplicada y QA • Disponible Remoto
+              Full-Stack, Backend e IA Aplicada • Disponible Remoto
             </span>
           </span>
         </div>
@@ -52,10 +52,10 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
           <p
             class="text-base sm:text-lg app-muted leading-relaxed"
             data-html="true"
-            data-es='Estudiante de 9° semestre de <strong class="app-text">Ingeniería en Sistemas Computacionales (94/100)</strong>. Construyo plataformas web con <strong class="app-text">React, FastAPI y PostgreSQL/Supabase</strong>, sistemas de visión por computadora con IA y flujos de evaluación técnica. Becario internacional en la <strong class="app-text">UCM Madrid</strong> e investigador del <strong class="app-text">Programa Delfín</strong>.'
-            data-en='Computer Systems Engineering senior (<strong class="app-text">94/100 GPA</strong>). I build full-stack web platforms with <strong class="app-text">React, FastAPI &amp; PostgreSQL/Supabase</strong>, applied computer vision systems, and technical QA workflows. International scholarship recipient at <strong class="app-text">UCM Madrid</strong> &amp; <strong class="app-text">Programa Delfín</strong> researcher.'
+            data-es='Estudiante de último semestre de <strong class="app-text">Ingeniería en Sistemas Computacionales (94/100)</strong> y fundador de <strong class="app-text">MondraLab</strong>. Construyo aplicaciones full-stack, sistemas de IA evaluados (<strong class="app-text">FastAPI, PostgreSQL RLS, RAG, MCP</strong>) y PWAs offline-first (<strong class="app-text">React, TypeScript</strong>). Becario en la <strong class="app-text">UCM Madrid</strong> e investigador del <strong class="app-text">Programa Delfín</strong>.'
+            data-en='Computer Systems Engineering senior (<strong class="app-text">94/100 GPA</strong>) and founder of <strong class="app-text">MondraLab</strong>. I build tested full-stack web apps, security-minded AI systems (<strong class="app-text">FastAPI, PostgreSQL RLS, RAG, MCP</strong>), and offline-first PWAs (<strong class="app-text">React, TypeScript</strong>). International scholar at <strong class="app-text">UCM Madrid</strong> &amp; <strong class="app-text">Programa Delfín</strong> researcher.'
           >
-            Estudiante de 9° semestre de <strong class="app-text">Ingeniería en Sistemas Computacionales (94/100)</strong>. Construyo plataformas web con <strong class="app-text">React, FastAPI y PostgreSQL/Supabase</strong>, sistemas de visión por computadora con IA y flujos de evaluación técnica. Becario internacional en la <strong class="app-text">UCM Madrid</strong> e investigador del <strong class="app-text">Programa Delfín</strong>.
+            Estudiante de último semestre de <strong class="app-text">Ingeniería en Sistemas Computacionales (94/100)</strong> y fundador de <strong class="app-text">MondraLab</strong>. Construyo aplicaciones full-stack, sistemas de IA evaluados (<strong class="app-text">FastAPI, PostgreSQL RLS, RAG, MCP</strong>) y PWAs offline-first (<strong class="app-text">React, TypeScript</strong>). Becario en la <strong class="app-text">UCM Madrid</strong> e investigador del <strong class="app-text">Programa Delfín</strong>.
           </p>
         </div>
 
@@ -73,7 +73,9 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
             </a>
 
             <a
-              href={normalizedBase + "CV_Jesus_Andres_Mondragon_EN.pdf"}
+              href={normalizedBase + "CV_Jesus_Andres_Mondragon_ES.pdf"}
+              data-href-es={normalizedBase + "CV_Jesus_Andres_Mondragon_ES.pdf"}
+              data-href-en={normalizedBase + "CV_Jesus_Andres_Mondragon_EN.pdf"}
               target="_blank"
               rel="noopener noreferrer"
               class="group inline-flex items-center gap-2 px-6 py-3.5 border-2 brand-outline font-semibold rounded-xl"
@@ -81,7 +83,7 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
               <svg class="w-4 h-4 group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
               </svg>
-              <span data-es="Descargar CV (EN)" data-en="Download Resume">Descargar CV (EN)</span>
+              <span data-es="Descargar CV (ES)" data-en="Download Resume (EN)">Descargar CV (ES)</span>
             </a>
 
             <a
@@ -161,7 +163,7 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
       <p style="font-size:4rem;margin-bottom:1rem;">🎮</p>
       <p style="font-family:monospace;font-size:1.5rem;color:#22d3ee;margin-bottom:0.5rem;">KONAMI CODE ACTIVATED!</p>
       <p style="font-family:monospace;color:#22d3ee;opacity:0.7;font-size:0.9rem;">↑↑↓↓←→←→BA</p>
-      <p style="font-family:monospace;color:#a1a1aa;font-size:0.8rem;margin-top:1rem;">— AndresDev</p>
+      <p style="font-family:monospace;color:#a1a1aa;font-size:0.8rem;margin-top:1rem;">— MondraLab</p>
       <p style="font-family:monospace;color:#71717a;font-size:0.7rem;margin-top:2rem;">Click to close</p>
     `;
     overlay.appendChild(msg);

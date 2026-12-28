@@ -12,6 +12,69 @@ const normalizedBase = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
 
 const allProjects = [
   {
+    category: "ai",
+    titleEs: "ResolveGuard (SafePG-MCP)",
+    titleEn: "ResolveGuard (SafePG-MCP)",
+    eyebrowEs: "IA Aplicada • Seguridad PostgreSQL RLS & FastMCP",
+    eyebrowEn: "Applied AI • PostgreSQL RLS & FastMCP Security",
+    descriptionEs:
+      "Plataforma bilingüe (ES-MX/EN-US) de triaje y operaciones con IA construida sobre una máquina de estados en FastAPI, RAG híbrido (pgvector + FTS RRF), servidor SafePG-MCP de solo lectura y cola HITL autenticada.",
+    descriptionEn:
+      "Bilingual (ES-MX/EN-US) AI support-triage & safe-data platform built with an explicit FastAPI state machine, PostgreSQL hybrid RAG (pgvector + FTS RRF), an in-process read-only SafePG-MCP boundary, and an authenticated HITL queue.",
+    problemEs:
+      "Evitar que agentes LLM ejecuten SQL arbitrario, filtren PII, alucinen políticas de reembolso o dupliquen pagos bajo ataques de prompt injection e IDOR.",
+    problemEn:
+      "Prevent LLM agents from running arbitrary SQL, leaking PII, hallucinating refund policies, or triggering duplicate payouts under prompt injection and IDOR attacks.",
+    resultEs:
+      "58.3% → 98.3% en evaluación de 60 casos, 100% de bloqueo adversarial, 75 pruebas Pytest (20 adversariales SQL/IDOR), doble rol DB + RLS y CI en verde.",
+    resultEn:
+      "58.3% → 98.3% pass rate on a 60-case golden eval suite, 100% adversarial block rate, 75 Pytest tests (20 SQL/IDOR security), dual least-privilege DB roles + RLS, and green CI.",
+    roleEs: "Arquitectura Backend, Seguridad PostgreSQL, MCP, RAG y Evaluaciones",
+    roleEn: "Backend Architecture, PostgreSQL Security, MCP, RAG & Evals",
+    periodEs: "Dic 2026",
+    periodEn: "Dec 2026",
+    technologies: ["Python", "FastAPI", "FastMCP", "PostgreSQL", "pgvector", "RLS", "Pytest", "React"],
+    githubUrl: "https://github.com/AndresMondragon2004/resolveguard-mcp",
+    image: "images/resolveguard_mission_control.jpg",
+    longDescriptionEs:
+      "ResolveGuard resuelve el triaje operativo bilingüe de e-commerce sin dar acceso SQL libre al LLM. Orquesta cada ticket mediante una máquina de estados persistida en PostgreSQL, recupera políticas con RAG híbrido (pgvector + FTS RRF), consulta pedidos únicamente vía SafePG-MCP (contexto firmado por HMAC, rol read_only_agent + mcp_audit_writer solo-inserción, vistas security_invoker y redacción PII) y detiene reembolsos/casos de riesgo en una cola HITL con idempotencia doble.",
+    longDescriptionEn:
+      "ResolveGuard automates bilingual e-commerce support triage without exposing raw SQL to the LLM. Every ticket runs through a PostgreSQL-persisted FastAPI state machine, retrieves grounded policies via Hybrid RAG (pgvector + FTS RRF), queries orders strictly through in-process SafePG-MCP (HMAC-signed context, dual read_only_agent + append-only mcp_audit_writer roles, security_invoker views, PII redaction), and enforces an authenticated, double-idempotent HITL queue.",
+    accent: "from-emerald-400 to-cyan-400",
+  },
+  {
+    category: "fullstack",
+    titleEs: "Destraba: Inglés al Oído",
+    titleEn: "Destraba: English Listening PWA",
+    eyebrowEs: "Desplegado en Vivo • PWA Offline-First (MondraLab)",
+    eyebrowEn: "Live App • Offline-First PWA (MondraLab)",
+    descriptionEs:
+      "App web 100% gratis, sin registro y offline-first para entrenar oído y voz en inglés real (A2–C1), con audio Natural vs. Claro, arcos SVG de ligaduras musicales, FSRS-5 y práctica de voz local.",
+    descriptionEn:
+      "100% free, zero-signup, offline-first PWA to train real spoken English listening & speaking (A2–C1), featuring Natural vs. Clear audio, connected-speech SVG slurs, FSRS-5 spaced repetition, and private local voice shadowing.",
+    problemEs:
+      "Romper la brecha de hispanohablantes que leen bien inglés pero se traban al escucharlo rápido por connected speech y calcos ES→EN, sin muros de pago ni dependencia de internet.",
+    problemEn:
+      "Bridge the gap for Spanish speakers who read English well yet struggle with fast native connected speech and ES→EN calques, with zero paywalls and full offline mode.",
+    resultEs:
+      "Desplegada en Cloudflare Workers con 280 tarjetas, 23 retos de voz, pipeline Python/Kokoro-82M/FFmpeg (583 MP3s a -16 LUFS), 41 pruebas Vitest y CI verde.",
+    resultEn:
+      "Deployed on Cloudflare Workers with 280 curated cards, 23 speaking prompts, reproducible Python/Kokoro-82M/FFmpeg pipeline (583 MP3s at -16 LUFS), 41 Vitest tests, and green CI.",
+    roleEs: "Diseño de Producto, Frontend PWA, Pipeline de Audio y Despliegue",
+    roleEn: "Product Design, Frontend PWA, Audio Pipeline & Edge Deployment",
+    periodEs: "Dic 2026",
+    periodEn: "Dec 2026",
+    technologies: ["React 19", "TypeScript", "Vite 8", "Tailwind v4", "Dexie/IndexedDB", "FSRS-5", "Cloudflare Workers", "Vitest"],
+    githubUrl: "https://github.com/AndresMondragon2004/Destraba",
+    liveUrl: "https://destraba.mondralab.workers.dev",
+    image: "images/destraba_showcase.png",
+    longDescriptionEs:
+      "Proyecto abierto de MondraLab desplegado en Cloudflare Workers Static Assets ($0/mes). Incluye 3 rutas (Día a día, Viajes y Trabajo remoto/Tech), 3 niveles de apoyo, identidad dual Papel editorial + Estudio de audio con fuentes 100% locales, Workbox RangeRequestsPlugin para audio offline en iOS/Android, y validación estricta de packs y loudness en GitHub Actions.",
+    longDescriptionEn:
+      "Open-source MondraLab product deployed on Cloudflare Workers Static Assets ($0/month). Features 3 tracks (Daily Life, Travel, Remote Work & Tech), 3 progressive support tiers, dual Editorial Paper + Audio Studio themes with 100% offline local fonts, Workbox RangeRequestsPlugin for iOS/Android offline audio, and automated pack/loudness validation in GitHub Actions.",
+    accent: "from-emerald-400 to-amber-400",
+  },
+  {
     category: "fullstack",
     titleEs: "SIGRES-UMB",
     titleEn: "SIGRES-UMB",
@@ -57,9 +120,9 @@ const allProjects = [
     problemEn:
       "Classify tricky real-world waste items (deformed PET, mixed packaging, organic waste) reliably enough to drive a physical sorting station.",
     resultEs:
-      "92.3% de precisión reportada en evaluación de prototipo sobre 6 categorías, con curaduría de dataset propio e integración hardware-software.",
+      "91.43% de precisión Top-1 en 1,318 imágenes de prueba (~23–35 ms en CPU) sobre 6 categorías, con curaduría de dataset propio e integración hardware-software.",
     resultEn:
-      "92.3% reported prototype accuracy across 6 categories, with custom dataset curation and end-to-end hardware-software integration.",
+      "91.43% Top-1 accuracy across 1,318 test images (~23–35 ms CPU inference) over 6 categories, with custom dataset curation and hardware-software integration.",
     roleEs: "Curaduría de Dataset, Visión por Computadora e Integración IoT",
     roleEn: "Dataset Curation, Computer Vision & IoT Integration",
     periodEs: "2026",
@@ -97,6 +160,7 @@ const allProjects = [
     periodEn: "May – Jun 2026",
     technologies: ["React", "Supabase", "PostgreSQL", "Realtime", "Telegram Bot", "Tailwind CSS"],
     githubUrl: "https://github.com/AndresMondragon2004/Agenda-uessjr",
+    liveUrl: "https://agenda-uessjr.vercel.app",
     image: "images/uessjr.webp",
     longDescriptionEs:
       "Desarrollado para modernizar las jornadas académicas y culturales de la UMB UES SJR. Construido con React y Supabase (PostgreSQL + Realtime + RLS), integrando check-in por QR, generación dinámica de certificados PDF y un bot de Telegram para consultas automatizadas.",
@@ -128,6 +192,7 @@ const allProjects = [
     periodEn: "Aug 2026",
     technologies: ["FastAPI", "SQLAlchemy", "PostgreSQL", "Supabase", "Tailwind CSS", "WCAG 2.1", "Vercel"],
     githubUrl: "https://github.com/AndresMondragon2004/Sistema-de-control-escolar",
+    liveUrl: "https://sistema-de-control-escolar.vercel.app",
     image: "images/control_escolar.svg",
     longDescriptionEs:
       "Sistema de gestión académica enfocado en buenas prácticas de accesibilidad web (WCAG 2.1) y despliegue ligero de APIs en Python mediante Vercel Serverless + Supabase PostgreSQL.",
@@ -356,9 +421,9 @@ const projects = limit ? allProjects.slice(0, limit) : allProjects;
 
     {showFilters && !limit && (
       <div class="mb-10 flex flex-wrap gap-2.5 scroll-animate" id="project-filters">
-        <button type="button" data-filter="all" class="filter-pill active-pill px-4 py-2 rounded-full text-sm font-bold border transition-all cursor-pointer bg-cyan-400 text-zinc-950 border-cyan-400" data-es="Todos (10)" data-en="All (10)">Todos (10)</button>
-        <button type="button" data-filter="fullstack" class="filter-pill px-4 py-2 rounded-full text-sm font-bold border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-cyan-500/50 transition-all cursor-pointer" data-es="Full-Stack (4)" data-en="Full-Stack (4)">Full-Stack (4)</button>
-        <button type="button" data-filter="ai" class="filter-pill px-4 py-2 rounded-full text-sm font-bold border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-cyan-500/50 transition-all cursor-pointer" data-es="IA & Visión (3)" data-en="AI & Vision (3)">IA &amp; Visión (3)</button>
+        <button type="button" data-filter="all" class="filter-pill active-pill px-4 py-2 rounded-full text-sm font-bold border transition-all cursor-pointer bg-cyan-400 text-zinc-950 border-cyan-400" data-es="Todos (12)" data-en="All (12)">Todos (12)</button>
+        <button type="button" data-filter="fullstack" class="filter-pill px-4 py-2 rounded-full text-sm font-bold border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-cyan-500/50 transition-all cursor-pointer" data-es="Full-Stack (5)" data-en="Full-Stack (5)">Full-Stack (5)</button>
+        <button type="button" data-filter="ai" class="filter-pill px-4 py-2 rounded-full text-sm font-bold border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-cyan-500/50 transition-all cursor-pointer" data-es="IA & Visión (4)" data-en="AI & Vision (4)">IA &amp; Visión (4)</button>
         <button type="button" data-filter="systems" class="filter-pill px-4 py-2 rounded-full text-sm font-bold border border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:border-cyan-500/50 transition-all cursor-pointer" data-es="Hackathons & Sistemas (3)" data-en="Hackathons & Systems (3)">Hackathons &amp; Sistemas (3)</button>
       </div>
     )}
@@ -461,6 +526,19 @@ const projects = limit ? allProjects.slice(0, limit) : allProjects;
             </div>
 
             <div class="mt-7 flex flex-wrap items-center gap-3">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-xl bg-emerald-400 text-zinc-950 hover:bg-emerald-300 px-5 py-3 text-sm font-bold active:scale-95 transition-all"
+                >
+                  <span data-es="Probar en vivo" data-en="Live Demo">Probar en vivo</span>
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 3h7v7m0-7L10 14M5 5h4M5 5v14h14v-4" />
+                  </svg>
+                </a>
+              )}
               <a
                 href={project.githubUrl}
                 target="_blank"
@@ -505,7 +583,12 @@ const projects = limit ? allProjects.slice(0, limit) : allProjects;
                   <span class="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1 text-xs font-bold text-zinc-300">{tech}</span>
                 ))}
               </div>
-              <div class="mt-8 pt-6 border-t border-zinc-800 flex justify-end">
+              <div class="mt-8 pt-6 border-t border-zinc-800 flex flex-wrap justify-end gap-3">
+                {project.liveUrl && (
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-emerald-400 text-zinc-950 hover:bg-emerald-300 px-5 py-3 text-sm font-bold">
+                    <span data-es="Probar en vivo ↗" data-en="Live Demo ↗">Probar en vivo ↗</span>
+                  </a>
+                )}
                 <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl brand-button px-5 py-3 text-sm font-bold">
                   <span data-es="Ver en GitHub" data-en="View on GitHub">Ver en GitHub</span>
                 </a>
