@@ -2,7 +2,7 @@
 
 # MondraLab · Portafolio de Jesús Andrés
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=1000&color=10B981&center=true&vCenter=true&width=640&lines=Software+%26+Applied+AI+Engineer;Python+%C2%B7+FastAPI+%C2%B7+TypeScript+%C2%B7+React+%C2%B7+PostgreSQL;Open+Source+%40+MondraLab&v=1" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=10B981&center=true&vCenter=true&width=820&lines=Software+%26+Applied+AI+Engineer;Python+%C2%B7+FastAPI+%C2%B7+TypeScript+%C2%B7+React+%C2%B7+PostgreSQL;Open+Source+%40+MondraLab&v=1" alt="Typing SVG" />
 
 <br/>
 
