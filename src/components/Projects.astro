@@ -35,6 +35,7 @@ const allProjects = [
     periodEn: "Dec 2026",
     technologies: ["Python", "FastAPI", "FastMCP", "PostgreSQL", "pgvector", "RLS", "Pytest", "React"],
     githubUrl: "https://github.com/AndresMondragon2004/resolveguard-mcp",
+    liveUrl: "https://resolveguard.vercel.app",
     image: "images/resolveguard_mission_control.jpg",
     longDescriptionEs:
       "ResolveGuard resuelve el triaje operativo bilingüe de e-commerce sin dar acceso SQL libre al LLM. Orquesta cada ticket mediante una máquina de estados persistida en PostgreSQL, recupera políticas con RAG híbrido (pgvector + FTS RRF), consulta pedidos únicamente vía SafePG-MCP (contexto firmado por HMAC, rol read_only_agent + mcp_audit_writer solo-inserción, vistas security_invoker y redacción PII) y detiene reembolsos/casos de riesgo en una cola HITL con idempotencia doble.",

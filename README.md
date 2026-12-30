@@ -23,7 +23,7 @@ Código fuente de mi portafolio técnico bilingüe (**ES / EN**) y blog personal
 
 | Proyecto | Resumen | Enlace |
 |:---|:---|:---|
-| **ResolveGuard (`SafePG-MCP`)** | Plataforma bilingüe de operaciones con IA (FastAPI, PostgreSQL RLS, FastMCP, RAG híbrido, 75 pruebas Pytest, 60 evals). | [Repositorio](https://github.com/AndresMondragon2004/resolveguard-mcp) |
+| **ResolveGuard (`SafePG-MCP`)** | Plataforma bilingüe de operaciones con IA (FastAPI, PostgreSQL RLS, FastMCP, RAG híbrido, 75 pruebas Pytest, 60 evals). | [App en vivo](https://resolveguard.vercel.app) · [Repositorio](https://github.com/AndresMondragon2004/resolveguard-mcp) |
 | **Destraba: Inglés al oído** | PWA offline-first para entrenar inglés real (React 19, TypeScript, Dexie/IndexedDB, FSRS-5, 583 MP3s, 41 pruebas Vitest). | [App en vivo](https://destraba.mondralab.workers.dev) · [Repositorio](https://github.com/AndresMondragon2004/Destraba) |
 | **SIGRES-UMB** | PWA multi-rol de residencias profesionales (React, TypeScript, FastAPI, PostgreSQL/Supabase RLS, JWT/ES256, Ed25519). | [Repositorio](https://github.com/AndresMondragon2004/Maquetado-SIGRES) |
 | **BASUR-IA** | Clasificador de residuos con YOLO11s-cls (`91.43%` Top-1 en 1,318 imágenes de prueba) + FastAPI + Arduino/ESP32. | [Repositorio](https://github.com/AndresMondragon2004/BASUR-IA) |
